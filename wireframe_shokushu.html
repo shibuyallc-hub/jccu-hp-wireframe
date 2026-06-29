@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1440">
+<title>【WF】仕事を知る｜日本生協連 採用サイト</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; color: #1a1a1a; background: #fff; }
+
+  .gnav {
+    position: fixed; top: 0; left: 0; width: 100%; z-index: 100;
+    background: #fff; border-bottom: 1px solid #ddd;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 48px; height: 60px;
+  }
+  .gnav-logo { font-size: 13px; font-weight: 700; letter-spacing: .08em; color: #333; }
+  .gnav-links { display: flex; gap: 0; height: 100%; }
+  .gnav-item { position: relative; height: 100%; display: flex; align-items: center; padding: 0 20px; }
+  .gnav-item > a { font-size: 12px; color: #555; text-decoration: none; letter-spacing: .04em; white-space: nowrap; }
+  .gnav-item > a.active { color: #1a1a1a; font-weight: 700; }
+  .gnav-item:hover > a { color: #1a1a1a; }
+  .gnav-item::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 2px; background: #1a1a1a; transform: scaleX(0); transition: transform .2s; }
+  .gnav-item:hover::after { transform: scaleX(1); }
+  .gnav-dropdown { position: absolute; top: 60px; left: 50%; transform: translateX(-50%) translateY(-6px); background: #fff; border: 1px solid #e5e5e5; box-shadow: 0 8px 32px rgba(0,0,0,.1); min-width: 200px; padding: 8px 0; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; }
+  .gnav-item:hover .gnav-dropdown { opacity: 1; pointer-events: auto; transform: translateX(-50%) translateY(0); }
+  .gnav-dropdown a { display: block; padding: 11px 24px; font-size: 12px; color: #444; text-decoration: none; letter-spacing: .03em; white-space: nowrap; border-left: 2px solid transparent; transition: background .15s, border-color .15s, color .15s; }
+  .gnav-dropdown a:hover { background: #f5f5f5; border-left-color: #1a1a1a; color: #1a1a1a; }
+  .gnav-dropdown .drop-divider { height: 1px; background: #eee; margin: 4px 0; }
+  .gnav-entry { background: #1a1a1a; color: #fff; font-size: 12px; font-weight: 700; padding: 10px 24px; letter-spacing: .06em; text-decoration: none; white-space: nowrap; flex-shrink: 0; }
+
+  /* ヒーロー */
+  .hero {
+    margin-top: 60px; height: 540px;
+    background: linear-gradient(160deg, #b8b8b8 0%, #d8d8d8 50%, #c0c0c0 100%);
+    display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end;
+    padding: 64px 120px; position: relative; overflow: hidden;
+  }
+  /* ヒーロー写真ダミー：人物シルエット複数 */
+  .hero-silhouettes {
+    position: absolute; right: 120px; bottom: 0;
+    display: flex; align-items: flex-end; gap: 32px;
+  }
+  .hero-sil {
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+    opacity: .22;
+  }
+  .hero-sil .h { border-radius: 50%; background: #1a1a1a; }
+  .hero-sil .b { border-radius: 6px 6px 0 0; background: #1a1a1a; }
+  .hero-photo-label {
+    position: absolute; bottom: 16px; left: 120px;
+    font-size: 10px; color: rgba(0,0,0,.4);
+  }
+  .hero-kv-label {
+    font-size: 11px; font-weight: 700; letter-spacing: .2em; color: #555;
+    background: rgba(255,255,255,.88); padding: 4px 12px; margin-bottom: 14px;
+    display: inline-block; position: relative; z-index: 1;
+  }
+  .hero h1 {
+    font-size: 48px; font-weight: 800; line-height: 1.2;
+    color: #1a1a1a; background: rgba(255,255,255,.92); padding: 8px 16px;
+    display: inline-block; position: relative; z-index: 1;
+  }
+  .hero-lead {
+    margin-top: 14px; font-size: 15px; line-height: 1.8; color: #444;
+    background: rgba(255,255,255,.88); padding: 8px 16px; max-width: 560px;
+    position: relative; z-index: 1;
+  }
+
+  /* フェーズナビ（スティッキー） */
+  .phase-nav {
+    position: sticky; top: 60px; z-index: 90;
+    background: #f5f5f5; border-bottom: 1px solid #ddd;
+    display: flex; align-items: center; justify-content: center;
+    height: 48px; overflow-x: auto;
+  }
+  .phase-nav-item {
+    display: flex; align-items: center; gap: 6px;
+    padding: 0 16px; height: 100%;
+    font-size: 11px; font-weight: 600; color: #888; cursor: pointer;
+    border-right: 1px solid #ddd; transition: all .2s;
+    text-decoration: none; white-space: nowrap; flex-shrink: 0;
+  }
+  .phase-nav-item:first-child { border-left: 1px solid #ddd; }
+  .phase-nav-item:hover { background: #eee; color: #333; }
+  .phase-nav-item.active { background: #1a1a1a; color: #fff; }
+  .phase-nav-item .num { font-size: 9px; opacity: .5; }
+
+  /* フェーズセクション */
+  .phase-section {
+    display: grid; grid-template-columns: 1fr 1fr;
+    min-height: 580px; border-bottom: 1px solid #e5e5e5;
+  }
+  .phase-section.reverse { direction: rtl; }
+  .phase-section.reverse > * { direction: ltr; }
+
+  /* 写真エリア（ダミー写真） */
+  .phase-photo {
+    position: relative; overflow: hidden; min-height: 440px;
+    display: flex; flex-direction: column; justify-content: flex-end;
+  }
+  .photo-bg { position: absolute; inset: 0; }
+  /* 10パターンのグラデーション */
+  .bg-01 { background: linear-gradient(145deg, #b0b0b0 0%, #d4d4d4 60%, #bcbcbc 100%); }
+  .bg-02 { background: linear-gradient(165deg, #c4c4c4 0%, #aaaaaa 55%, #cccccc 100%); }
+  .bg-03 { background: linear-gradient(120deg, #d0d0d0 0%, #b4b4b4 45%, #d8d8d8 100%); }
+  .bg-04 { background: linear-gradient(155deg, #a8a8a8 0%, #d0d0d0 55%, #b8b8b8 100%); }
+  .bg-05 { background: linear-gradient(135deg, #d4d4d4 0%, #bcbcbc 50%, #c8c8c8 100%); }
+  .bg-06 { background: linear-gradient(150deg, #b4b4b4 0%, #cecece 50%, #bababa 100%); }
+  .bg-07 { background: linear-gradient(130deg, #c8c8c8 0%, #ababab 55%, #d0d0d0 100%); }
+  .bg-08 { background: linear-gradient(160deg, #d8d8d8 0%, #b8b8b8 50%, #c4c4c4 100%); }
+  .bg-09 { background: linear-gradient(140deg, #acacac 0%, #d4d4d4 60%, #b4b4b4 100%); }
+  .bg-10 { background: linear-gradient(125deg, #c0c0c0 0%, #a8a8a8 45%, #d8d8d8 100%); }
+
+  /* 写真内シルエット */
+  .photo-sil {
+    position: absolute; bottom: 48px; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+    opacity: .2;
+  }
+  .sil-head { border-radius: 50%; background: #1a1a1a; }
+  .sil-body { border-radius: 8px 8px 0 0; background: #1a1a1a; }
+
+  /* 写真キャプション */
+  .photo-caption {
+    position: relative; z-index: 1;
+    background: rgba(0,0,0,.45); color: rgba(255,255,255,.75);
+    font-size: 11px; padding: 8px 20px; line-height: 1.6;
+  }
+
+  /* フェーズコンテンツ */
+  .phase-content {
+    padding: 64px 60px;
+    display: flex; flex-direction: column; justify-content: center;
+    background: #fff;
+  }
+
+  .phase-badge { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 22px; }
+  .phase-badge .num-badge {
+    background: #1a1a1a; color: #fff;
+    font-size: 10px; font-weight: 700; letter-spacing: .15em; padding: 4px 10px;
+  }
+  .phase-badge .job-badge {
+    border: 1px solid #bbb; color: #666;
+    font-size: 11px; font-weight: 600; letter-spacing: .08em; padding: 4px 12px;
+  }
+
+  .phase-catch { font-size: 24px; font-weight: 800; line-height: 1.45; color: #1a1a1a; margin-bottom: 24px; }
+
+  .phase-body p { font-size: 14px; line-height: 1.9; color: #444; margin-bottom: 13px; }
+  .phase-body p:last-child { margin-bottom: 0; }
+  .phase-body strong { color: #1a1a1a; font-weight: 700; }
+
+  /* 解像度ボックス */
+  .resolution-box {
+    border: 1.5px solid #ddd; padding: 22px 26px; margin: 26px 0;
+    background: #fafafa;
+  }
+  .resolution-box h4 {
+    font-size: 10px; font-weight: 700; letter-spacing: .15em; color: #aaa; margin-bottom: 14px;
+  }
+  .resolution-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .resolution-item .label { font-size: 10px; font-weight: 700; letter-spacing: .1em; color: #bbb; margin-bottom: 5px; }
+  .resolution-item .val { font-size: 12px; color: #444; line-height: 1.75; }
+  .fact-tag {
+    display: inline-block; background: #f0f0f0; border: 1px solid #ddd;
+    font-size: 11px; color: #666; padding: 2px 9px; margin: 2px 2px 0 0;
+  }
+
+  /* C トーンのリアル化：英雄コピーの対になる「正直な一言」（数フェーズのみ・様式化を避けて配置） */
+  .real-note { margin: 22px 0 4px; padding-left: 14px; border-left: 2px solid #d6d6d6; }
+  .real-note .rn-label { font-size: 10px; font-weight: 700; letter-spacing: .12em; color: #999; margin-bottom: 6px; }
+  .real-note p { font-size: 13px; line-height: 1.85; color: #555; }
+
+  /* 担当者リンク */
+  .person-link {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 18px; border: 1px solid #e0e0e0; background: #fff;
+    text-decoration: none; transition: all .2s;
+  }
+  .person-link:hover { background: #f5f5f5; }
+  .person-link .person-name { font-size: 14px; font-weight: 700; color: #1a1a1a; }
+  .person-link .person-meta { font-size: 11px; color: #999; margin-top: 2px; }
+  .person-link .arrow { font-size: 12px; color: #999; flex-shrink: 0; margin-left: 12px; }
+
+  /* フェーズ進行インジケーター */
+  .phase-divider {
+    display: flex; align-items: center; justify-content: center;
+    padding: 18px 0; background: #f8f8f8; gap: 8px; flex-wrap: wrap;
+  }
+  .phase-dot { width: 7px; height: 7px; border-radius: 50%; background: #ddd; flex-shrink: 0; }
+  .phase-dot.done { background: #1a1a1a; }
+  .phase-arrow { font-size: 14px; color: #ccc; flex-shrink: 0; }
+
+  /* 締めブロック */
+  .closing-block {
+    padding: 72px 120px; background: #1a1a1a; text-align: center; color: #fff;
+  }
+  .closing-block h2 { font-size: 28px; font-weight: 800; margin-bottom: 10px; }
+  .closing-block p { font-size: 14px; color: #888; margin-bottom: 36px; line-height: 1.8; }
+  .closing-btn {
+    display: inline-block; border: 1.5px solid #fff; color: #fff;
+    font-size: 13px; font-weight: 700; letter-spacing: .1em;
+    padding: 14px 48px; text-decoration: none; transition: all .2s;
+  }
+  .closing-btn:hover { background: #fff; color: #1a1a1a; }
+
+  footer {
+    background: #111; color: #666; font-size: 11px;
+    padding: 24px 120px; display: flex; justify-content: space-between; align-items: center;
+  }
+
+  /* ① 問い掛け型セルフセレクト */
+  .hero-self-select {
+    margin-top: 24px; display: flex; align-items: center; gap: 0;
+    position: relative; z-index: 1;
+  }
+  .self-select-label {
+    font-size: 11px; font-weight: 700; letter-spacing: .12em; color: #666;
+    background: rgba(255,255,255,.88); padding: 8px 14px; white-space: nowrap;
+  }
+  .self-select-btn {
+    background: rgba(255,255,255,.92); border: none; border-left: 1px solid #ddd;
+    font-size: 12px; font-weight: 700; color: #1a1a1a; padding: 8px 18px;
+    cursor: pointer; text-decoration: none; letter-spacing: .04em;
+    transition: all .2s; display: inline-block;
+  }
+  .self-select-btn:hover { background: #1a1a1a; color: #fff; }
+  .self-select-btn.primary { background: #1a1a1a; color: #fff; }
+  .self-select-btn.primary:hover { background: #444; }
+
+  /* ③ ネガ開示ボックス */
+  .misconception-box {
+    border-left: 3px solid #e0e0e0; padding: 14px 20px; margin: 18px 0 0;
+    background: #fafafa;
+  }
+  .misconception-box .mc-label {
+    font-size: 9px; font-weight: 700; letter-spacing: .18em; color: #bbb; margin-bottom: 8px;
+  }
+  .misconception-box .mc-row {
+    display: flex; gap: 12px; align-items: flex-start; margin-bottom: 6px;
+  }
+  .misconception-box .mc-before {
+    font-size: 11px; color: #aaa; line-height: 1.65; flex: 1;
+    text-decoration: line-through;
+  }
+  .misconception-box .mc-arrow { font-size: 11px; color: #bbb; flex-shrink: 0; padding-top: 1px; }
+  .misconception-box .mc-after {
+    font-size: 11px; color: #444; line-height: 1.65; flex: 1; font-weight: 600;
+  }
+
+  /* ⑦ 中間CTA（説明会・LINE） */
+  .mid-cta-bar {
+    background: #f8f8f8; border-top: 1px solid #e5e5e5; border-bottom: 1px solid #e5e5e5;
+    padding: 24px 120px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .mid-cta-text { font-size: 13px; color: #555; line-height: 1.75; }
+  .mid-cta-text strong { color: #1a1a1a; font-size: 15px; display: block; font-weight: 800; margin-bottom: 3px; }
+  .mid-cta-buttons { display: flex; gap: 12px; flex-shrink: 0; }
+  .mid-cta-btn {
+    font-size: 12px; font-weight: 700; letter-spacing: .06em;
+    padding: 12px 24px; text-decoration: none; transition: all .2s; display: inline-block;
+  }
+  .mid-cta-btn.primary { background: #1a1a1a; color: #fff; }
+  .mid-cta-btn.primary:hover { background: #333; }
+  .mid-cta-btn.secondary { border: 1.5px solid #1a1a1a; color: #1a1a1a; background: #fff; }
+  .mid-cta-btn.secondary:hover { background: #1a1a1a; color: #fff; }
+
+  /* B-2 商品開発のサブ役割（02を厚くする） */
+  .subrole-label { font-size: 10px; font-weight: 700; letter-spacing: .15em; color: #aaa; margin: 24px 0 10px; }
+  .subroles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .subrole { border: 1px solid #e0e0e0; padding: 14px 16px; background: #fafafa; }
+  .subrole .sr-t { font-size: 13px; font-weight: 700; color: #1a1a1a; margin-bottom: 5px; }
+  .subrole .sr-d { font-size: 11px; color: #777; line-height: 1.6; }
+
+  /* B-1 PRODUCT STORY 旗艦バンド（商品開発を1/10から持ち上げる） */
+  .product-story {
+    background: #fff; border-top: 3px solid #1a1a1a; border-bottom: 1px solid #e5e5e5;
+    padding: 56px 120px; display: grid; grid-template-columns: 1.25fr 1fr; gap: 48px; align-items: center;
+  }
+  .product-story .ps-label { font-size: 11px; font-weight: 700; letter-spacing: .2em; color: #999; margin-bottom: 16px; }
+  .product-story h2 { font-size: 30px; font-weight: 800; line-height: 1.45; color: #1a1a1a; margin-bottom: 18px; }
+  .product-story .ps-lead { font-size: 14px; line-height: 1.9; color: #555; margin-bottom: 24px; }
+  .product-story .ps-cross { font-size: 11px; color: #999; line-height: 1.7; margin-top: 18px; }
+  .ps-cta {
+    display: inline-flex; align-items: center; gap: 10px; background: #1a1a1a; color: #fff;
+    font-size: 13px; font-weight: 700; letter-spacing: .06em; padding: 15px 36px; text-decoration: none;
+  }
+  .ps-cta:hover { background: #333; }
+  .ps-visual {
+    height: 280px; background: linear-gradient(150deg, #b4b4b4 0%, #d6d6d6 55%, #c0c0c0 100%);
+    position: relative; display: flex; align-items: flex-end;
+  }
+  .ps-visual .cap { background: rgba(0,0,0,.45); color: #ddd; font-size: 11px; padding: 8px 14px; line-height: 1.6; }
+</style>
+</head>
+<body>
+
+<nav class="gnav">
+  <div class="gnav-logo">日本生活協同組合連合会 採用サイト</div>
+  <div class="gnav-links">
+    <div class="gnav-item">
+      <a href="#">日本生協連とは</a>
+      <div class="gnav-dropdown">
+        <a href="#">使命（ミッション・ビジョン・バリュー）</a>
+        <a href="#">3分で分かる、日本生協連</a>
+        <a href="#">日本生協連の歴史</a>
+      </div>
+    </div>
+    <div class="gnav-item">
+      <a href="wireframe_shokushu.html" class="active">仕事を知る</a>
+      <div class="gnav-dropdown">
+        <a href="wireframe_shokushu.html">職種図鑑</a>
+        <a href="wireframe_project.html">プロジェクトストーリー</a>
+      </div>
+    </div>
+    <div class="gnav-item">
+      <a href="wireframe_interview_list.html">人を知る</a>
+      <div class="gnav-dropdown">
+        <a href="wireframe_interview_list.html">山田 花子｜商品開発</a>
+        <a href="wireframe_interview_list.html">鈴木 一郎｜バイヤー</a>
+        <a href="wireframe_interview_list.html">田中 さくら｜システム開発</a>
+        <a href="wireframe_interview_list.html">佐藤 健太｜SCM・物流</a>
+        <a href="wireframe_interview_list.html">伊藤 みなみ｜データ分析</a>
+        <a href="wireframe_interview_list.html">渡辺 拓海｜生協支援</a>
+        <a href="wireframe_interview_list.html">中村 絵里｜品質管理</a>
+        <a href="wireframe_interview_list.html">小林 翔｜コーポレート</a>
+        <a href="wireframe_interview_list.html">松本 あおい｜マーケティング</a>
+        <a href="wireframe_interview_list.html">加藤 大輝｜政策・渉外</a>
+        <div class="drop-divider"></div>
+        <a href="wireframe_interview_list.html">インタビュー一覧を見る →</a>
+      </div>
+    </div>
+    <div class="gnav-item">
+      <a href="#">働く環境</a>
+      <div class="gnav-dropdown">
+        <a href="#">キャリアパス</a>
+        <a href="#">働く環境／制度</a>
+      </div>
+    </div>
+    <div class="gnav-item">
+      <a href="#">採用情報</a>
+      <div class="gnav-dropdown">
+        <a href="#">選考フロー</a>
+        <a href="#">募集要項</a>
+        <a href="#">エントリー</a>
+      </div>
+    </div>
+  </div>
+  <a class="gnav-entry" href="#">エントリー</a>
+</nav>
+
+<!-- ヒーロー -->
+<section class="hero">
+  <div class="hero-silhouettes">
+    <div class="hero-sil"><div class="h" style="width:40px;height:40px"></div><div class="b" style="width:56px;height:72px"></div></div>
+    <div class="hero-sil"><div class="h" style="width:48px;height:48px"></div><div class="b" style="width:64px;height:88px"></div></div>
+    <div class="hero-sil"><div class="h" style="width:36px;height:36px"></div><div class="b" style="width:50px;height:64px"></div></div>
+    <div class="hero-sil"><div class="h" style="width:44px;height:44px"></div><div class="b" style="width:60px;height:80px"></div></div>
+    <div class="hero-sil"><div class="h" style="width:40px;height:40px"></div><div class="b" style="width:54px;height:68px"></div></div>
+  </div>
+  <div class="hero-photo-label">写真: 各職種の社員（全面大判写真）</div>
+  <div class="hero-kv-label">仕事を知る / WORK</div>
+  <h1>この1品に、<br>10の仕事がある。</h1>
+  <p class="hero-lead">組合員の声から生まれ、3,000万人の食卓へ届くまで。<br>さらにその先、次の声を拾うまで。生協連の10の仕事を、1つの商品を追いながら紹介する。</p>
+  <!-- ① 問い掛け型セルフセレクト -->
+  <div class="hero-self-select">
+    <span class="self-select-label">あなたはどちら？ →</span>
+    <a class="self-select-btn primary" href="#phase01">社会貢献×仕事の中身を知りたい</a>
+    <a class="self-select-btn" href="#phase06">スケール感・かっこよさから見たい</a>
+  </div>
+</section>
+
+<!-- フェーズナビ（スティッキー） -->
+<div class="phase-nav" id="phaseNav">
+  <a class="phase-nav-item active" href="#phase01"><span class="num">01</span>声を集める</a>
+  <a class="phase-nav-item" href="#phase02"><span class="num">02</span>企画する</a>
+  <a class="phase-nav-item" href="#phase03"><span class="num">03</span>発注する</a>
+  <a class="phase-nav-item" href="#phase04"><span class="num">04</span>磨く</a>
+  <a class="phase-nav-item" href="#phase05"><span class="num">05</span>証明する</a>
+  <a class="phase-nav-item" href="#phase06"><span class="num">06</span>届ける</a>
+  <a class="phase-nav-item" href="#phase07"><span class="num">07</span>伝える</a>
+  <a class="phase-nav-item" href="#phase08"><span class="num">08</span>売る</a>
+  <a class="phase-nav-item" href="#phase09"><span class="num">09</span>つなぐ</a>
+  <a class="phase-nav-item" href="#phase10"><span class="num">10</span>支える</a>
+</div>
+
+<!-- ─── PHASE 01 ─── -->
+<div class="phase-divider">
+  <span class="phase-dot done"></span><span class="phase-arrow">›</span><span class="phase-dot"></span><span class="phase-arrow">›</span><span class="phase-dot"></span><span class="phase-arrow">›</span><span class="phase-dot"></span><span class="phase-arrow">›</span><span class="phase-dot"></span><span class="phase-arrow">›</span><span class="phase-dot"></span><span class="phase-arrow">›</span><span class="phase-dot"></span><span class="phase-arrow">›</span><span class="phase-dot"></span><span class="phase-arrow">›</span><span class="phase-dot"></span><span class="phase-arrow">›</span><span class="phase-dot"></span>
+</div>
+<section class="phase-section" id="phase01">
+  <div class="phase-photo">
+    <div class="photo-bg bg-01"></div>
+    <div class="photo-sil"><div class="sil-head" style="width:52px;height:52px"></div><div class="sil-body" style="width:72px;height:96px"></div></div>
+    <div class="photo-caption">写真①: 組合員アンケートデータを見ながらミーティングする担当者</div>
+  </div>
+  <div class="phase-content">
+    <div class="phase-badge"><span class="num-badge">PHASE 01</span><span class="job-badge">組合員活動・マーケティングリサーチ</span></div>
+    <h2 class="phase-catch">年間11万件の声を、<br>次の商品に変える。</h2>
+    <div class="phase-body">
+      <p>「こういうものがあったら便利なのに」「もう少し安くしてほしい」。全国の生協から年間11万件の声が集まる。その声をデータとして分析し、<strong>「次に何が必要か」を見極める</strong>のがこの仕事だ。</p>
+      <p>一般企業のマーケティングと根本的に違うのは、市場トレンドではなく組合員の「必要性」が出発点になる点。「売れるから作る」ではなく「必要だから作る」という判断軸が、商品開発の最初から貫かれている。</p>
+    </div>
+    <div class="resolution-box">
+      <h4>この仕事の解像度</h4>
+      <div class="resolution-grid">
+        <div class="resolution-item"><div class="label">1週間のスケジュール</div><div class="val">月: アンケート集計・分析<br>火: 傾向レポート作成<br>水: 商品企画部門への共有<br>木: 生協担当者とのMTG<br>金: 次月テーマ立案</div></div>
+        <div class="resolution-item"><div class="label">入社ハードル</div><div class="val"><span class="fact-tag">文理不問</span><span class="fact-tag">データ分析は入社後習得</span><span class="fact-tag">入社2年目から担当エリアあり</span></div></div>
+      </div>
+    </div>
+    <!-- C: 誤解ボックスは戦略フェーズ（02文理/03発注者/06男性イメージ）に集約。ここは「正直な一言」に置換し様式化を解除 -->
+    <div class="real-note">
+      <div class="rn-label">正直なところ ［文言は仮］</div>
+      <p>地味な集計作業も多い。ただ、自分が拾った一文が翌月の企画会議で読み上げられる瞬間がある。そこで初めて「声が商品になる入口にいる」と実感する。</p>
+    </div>
+    <a class="person-link" href="wireframe_interview_detail.html"><div><div class="person-name">田中 ○○</div><div class="person-meta">組合員活動・マーケティングリサーチグループ ／ 入社2年目</div></div><div class="arrow">インタビューを読む →</div></a>
+  </div>
+</section>
+
+<!-- ─── PHASE 02 ─── -->
+<div class="phase-divider">
+  <span class="phase-dot done"></span><span class="phase-arrow">›</span><span class="phase-dot done"></span><span class="phase-arrow">›</span><span class="phase-dot"></span><span class="phase-arrow">›</span><span class="phase-dot"></span><span class="phase-arrow">›</span><span class="phase-dot"></span><span class="phase-arrow">›</span><span class="phase-dot"></span><span class="phase-arrow">›</span><span class="phase-dot"></span><span class="phase-arrow">›</span><span class="phase-dot"></span><span class="phase-arrow">›</span><span class="phase-dot"></span><span class="phase-arrow">›</span><span class="phase-dot"></span>
+</div>
+<section class="phase-section reverse" id="phase02">
+  <div class="phase-photo">
+    <div class="photo-bg bg-02"></div>
+    <div class="photo-sil"><div class="sil-head" style="width:48px;height:48px"></div><div class="sil-body" style="width:68px;height:90px"></div></div>
+    <div class="photo-caption">写真②: 企画書を作成している担当者のデスクシーン</div>
+  </div>
+  <div class="phase-content">
+    <div class="phase-badge"><span class="num-badge">PHASE 02</span><span class="job-badge">商品企画・開発</span></div>
+    <h2 class="phase-catch">11万件の"欲しい"が、<br>1枚の企画書になる。</h2>
+    <div class="phase-body">
+      <p>集めた声をもとに、「どんな商品を、どんな仕様で、いくらで作るか」を決める企画書を書く。この1枚が通れば、商品開発がスタートする。<strong>入社2年目から1人で商品を担当できる</strong>。</p>
+      <p>食品の専門知識は入社後に身につけていい。必要なのは、声を読み解く力と、数字で語れる論理性。「なぜこれが必要か」を人に説明できる力だ。</p>
+    </div>
+    <div class="subrole-label">商品開発は、ひとつの職種じゃない</div>
+    <div class="subroles">
+      <div class="subrole"><div class="sr-t">企画</div><div class="sr-d">声を読み、何を作るかを決める</div></div>
+      <div class="subrole"><div class="sr-t">開発</div><div class="sr-d">試作を重ね、味と仕様を形にする</div></div>
+      <div class="subrole"><div class="sr-t">マーケ・販促</div><div class="sr-d">誰にどう届けるかを設計する</div></div>
+    </div>
+    <div class="resolution-box">
+      <h4>この仕事の解像度</h4>
+      <div class="resolution-grid">
+        <div class="resolution-item"><div class="label">1週間のスケジュール</div><div class="val">月: 声データの読み込み<br>火: 企画骨子の作成<br>水: 社内レビュー・修正<br>木: メーカーヒアリング<br>金: 企画書仕上げ・提出</div></div>
+        <div class="resolution-item"><div class="label">入社ハードル</div><div class="val"><span class="fact-tag">文理不問</span><span class="fact-tag">食品知識は入社後でOK</span><span class="fact-tag">入社2年目から商品担当</span></div></div>
+      </div>
+    </div>
+    <div class="misconception-box">
+      <div class="mc-label">この仕事でよくある誤解</div>
+      <div class="mc-row">
+        <span class="mc-before">「食品・理系の知識がないと企画できない」</span>
+        <span class="mc-arrow">→</span>
+        <span class="mc-after">必要なのは「声を読む力」と「なぜこれが必要か」を人に伝える論理性。食品知識は後から追う。</span>
+      </div>
+      <div class="mc-row">
+        <span class="mc-before">「入社1〜2年目は見習いで下働き」</span>
+        <span class="mc-arrow">→</span>
+        <span class="mc-after">入社2年目から1商品を自分で担当。「この商品は自分が決めた」という瞬間が早い。</span>
+      </div>
+    </div>
+    <a class="person-link" href="wireframe_interview_detail.html"><div><div class="person-name">鈴木 ○○</div><div class="person-meta">商品企画・開発グループ ／ 入社2年目</div></div><div class="arrow">インタビューを読む →</div></a>
+  </div>
+</section>
+
+<!-- ─── PRODUCT STORY 旗艦バンド（02の直後・商品開発を主役化） ─── -->
+<section class="product-story" id="product-story">
+  <div class="ps-text">
+    <div class="ps-label">PRODUCT STORY / 商品開発密着</div>
+    <h2>ひとつの商品が生まれるまでを、<br>8ヶ月、追いかけた。</h2>
+    <p class="ps-lead">「もう少し減塩のハンバーグがほしい」。組合員の一言から始まった開発が、何度の試作と、どんな判断を経て、全国の食卓に並んだのか。企画・開発を中心に、声を集めるところから届けるところまで、関わった社員たちに密着したドキュメント。</p>
+    <a class="ps-cta" href="wireframe_project.html">プロジェクトストーリーを読む <span style="font-size:16px">→</span></a>
+    <div class="ps-cross">この物語に登場する仕事：01 声を集める ／ 02 企画する ／ 03 発注する ／ 04 磨く ／ 06 届ける ＝ 全工程が1つの商品でつながる。</div>
+  </div>
+  <div class="ps-visual">
+    <div class="cap">写真: 試作品を前に議論する商品開発チーム（メーカー担当者を交えた商品設計の場面）</div>
+  </div>
+</section>
+
+<!-- ─── PHASE 03 ─── -->
+<div class="phase-divider">
+  <span class="phase-dot done"></span><span class="phase-arrow">›</span><span class="phase-dot done"></span><span class="phase-arrow">›</span><span class="phase-dot done"></span><span class="phase-arrow">›</span><span class="phase-dot"></span><span class="phase-arrow">›</span><span class="phase-dot"></span><span class="phase-arrow">›</span><span class="phase-dot"></span><span class="phase-arrow">›</span><span class="phase-dot"></span><span class="phase-arrow">›</span><span class="phase-dot"></span><span class="phase-arrow">›</span><span class="phase-dot"></span><span class="phase-arrow">›</span><span class="phase-dot"></span>
+</div>
+<section class="phase-section" id="phase03">
+  <div class="phase-photo">
+    <div class="photo-bg bg-03"></div>
+    <div class="photo-sil"><div class="sil-head" style="width:50px;height:50px"></div><div class="sil-body" style="width:70px;height:92px"></div></div>
+    <div class="photo-caption">写真③: メーカーとの仕様書を確認しているバイヤーの業務シーン</div>
+  </div>
+  <div class="phase-content">
+    <div class="phase-badge"><span class="num-badge">PHASE 03</span><span class="job-badge">バイヤー・調達</span></div>
+    <h2 class="phase-catch">20〜30社のメーカーを<br>動かす、発注者になる。</h2>
+    <div class="phase-body">
+      <p>企画が決まったら、どのメーカーにどんな仕様で作ってもらうかを決める。「お願いする」のではなく、<strong>品質・価格・納期の基準を示して、メーカーを選ぶ側</strong>に立つ。</p>
+      <p>交渉相手は大手食品メーカーのベテラン担当者。それでも入社3年目から単独担当。「生協連のバイヤーは強い」と業界内でも評価される立場を若いうちから経験できる。</p>
+    </div>
+    <div class="resolution-box">
+      <h4>この仕事の解像度</h4>
+      <div class="resolution-grid">
+        <div class="resolution-item"><div class="label">1週間のスケジュール</div><div class="val">月: 仕様書作成<br>火: メーカー提案書レビュー<br>水: 価格・品質交渉<br>木: 契約書確認<br>金: 進捗管理</div></div>
+        <div class="resolution-item"><div class="label">入社ハードル</div><div class="val"><span class="fact-tag">文理不問</span><span class="fact-tag">業界経験不要</span><span class="fact-tag">入社3年目から単独担当</span></div></div>
+      </div>
+    </div>
+    <div class="misconception-box">
+      <div class="mc-label">この仕事でよくある誤解</div>
+      <div class="mc-row">
+        <span class="mc-before">「相手は大手メーカーだから、新人は発言できない」</span>
+        <span class="mc-arrow">→</span>
+        <span class="mc-after">生協連バイヤーは「発注者」。品質・価格・納期の基準を出す側で、入社3年目でも交渉のテーブルに立つ。</span>
+      </div>
+    </div>
+    <a class="person-link" href="wireframe_interview_detail.html"><div><div class="person-name">髙橋 ○○</div><div class="person-meta">バイヤー・調達グループ ／ 入社3年目</div></div><div class="arrow">インタビューを読む →</div></a>
+  </div>
+</section>
+
+<!-- ─── PHASE 04 ─── -->
+<div class="phase-divider">
+  <span class="phase-dot done"></span><span class="phase-arrow">›</span><span class="phase-dot done"></span><span class="phase-arrow">›</span><span class="phase-dot done"></span><span class="phase-arrow">›</span><span class="phase-dot done"></span><span class="phase-arrow">›</span><span class="phase-dot"></span><span class="phase-arrow">›</span><span class="phase-dot"></span><span class="phase-arrow">›</span><span class="phase-dot"></span><span class="phase-arrow">›</span><span class="phase-dot"></span><span class="phase-arrow">›</span><span class="phase-dot"></span><span class="phase-arrow">›</span><span class="phase-dot"></span>
+</div>
+<section class="phase-section reverse" id="phase04">
+  <div class="phase-photo">
+    <div class="photo-bg bg-04"></div>
+    <div class="photo-sil"><div class="sil-head" style="width:46px;height:46px"></div><div class="sil-body" style="width:64px;height:86px"></div></div>
+    <div class="photo-caption">写真④: 試食・品質検査の業務シーン</div>
+  </div>
+  <div class="phase-content">
+    <div class="phase-badge"><span class="num-badge">PHASE 04</span><span class="job-badge">品質保証</span></div>
+    <h2 class="phase-catch">「これでいい」と言えるのは、<br>自分だけだ。</h2>
+    <div class="phase-body">
+      <p>試作品が届く。食べてみる。「ここが違う」。何十回もメーカーに修正をかけ、生協連の品質基準を満たすまで改良し続ける。<strong>NGを出す決断は、自分がする</strong>。入社1年目から。</p>
+      <p>「3,000万人が口にする」という事実の重さを背負う仕事。食品知識はゼロからでいい。「妥協しない」という姿勢が必要条件だ。</p>
+    </div>
+    <div class="resolution-box">
+      <h4>この仕事の解像度</h4>
+      <div class="resolution-grid">
+        <div class="resolution-item"><div class="label">1週間のスケジュール</div><div class="val">月: 試作品受領・官能評価<br>火: 検査結果確認<br>水: メーカーへ改善依頼<br>木: 規格書レビュー<br>金: 定期品質チェック</div></div>
+        <div class="resolution-item"><div class="label">入社ハードル</div><div class="val"><span class="fact-tag">理系でなくてもOK</span><span class="fact-tag">食品知識は入社後習得</span><span class="fact-tag">入社1年目から検査担当</span></div></div>
+      </div>
+    </div>
+    <div class="real-note">
+      <div class="rn-label">正直なところ ［文言は仮］</div>
+      <p>1年目でNGを出すのは、正直こわい。判断の根拠を自分で説明できるまで、先輩に何度も詰められた。「妥協しない」はかっこいいけど、その手前に地味な確認作業がある。</p>
+    </div>
+    <a class="person-link" href="wireframe_interview_detail.html"><div><div class="person-name">山田 ○○</div><div class="person-meta">品質保証グループ ／ 入社1年目</div></div><div class="arrow">インタビューを読む →</div></a>
+  </div>
+</section>
+
+<!-- ─── PHASE 05 ─── -->
+<div class="phase-divider">
+  <span class="phase-dot done"></span><span class="phase-arrow">›</span><span class="phase-dot done"></span><span class="phase-arrow">›</span><span class="phase-dot done"></span><span class="phase-arrow">›</span><span class="phase-dot done"></span><span class="phase-arrow">›</span><span class="phase-dot done"></span><span class="phase-arrow">›</span><span class="phase-dot"></span><span class="phase-arrow">›</span><span class="phase-dot"></span><span class="phase-arrow">›</span><span class="phase-dot"></span><span class="phase-arrow">›</span><span class="phase-dot"></span><span class="phase-arrow">›</span><span class="phase-dot"></span>
+</div>
+<section class="phase-section" id="phase05">
+  <div class="phase-photo">
+    <div class="photo-bg bg-05"></div>
+    <div class="photo-sil"><div class="sil-head" style="width:52px;height:52px"></div><div class="sil-body" style="width:70px;height:94px"></div></div>
+    <div class="photo-caption">写真⑤: 独自検査センターでの全数チェック業務</div>
+  </div>
+  <div class="phase-content">
+    <div class="phase-badge"><span class="num-badge">PHASE 05</span><span class="job-badge">食品安全・検査</span></div>
+    <!-- C: 3,000万はphase04本文と重複→数字に頼らない静かなコピーに。大きな数字は「数字で見る」面に集約する想定 -->
+    <h2 class="phase-catch">完成しても、<br>すぐには出荷しない。</h2>
+    <div class="phase-body">
+      <p>商品が完成しても、すぐには出荷されない。生協連独自の検査センターで全数チェックを行い、<strong>安全性を証明してから</strong>初めて全国の食卓へ届けられる。</p>
+      <p>農薬残留・アレルゲン・微生物。検査の種類は多岐にわたる。一件一件を丁寧に確認することが、組合員からの長年の信頼を支えている。</p>
+    </div>
+    <div class="resolution-box">
+      <h4>この仕事の解像度</h4>
+      <div class="resolution-grid">
+        <div class="resolution-item"><div class="label">1週間のスケジュール</div><div class="val">月: 入荷商品の検査受付<br>火: 理化学・微生物検査<br>水: 結果判定・記録<br>木: 問題品の対応・報告<br>金: 定期検査と資料整理</div></div>
+        <div class="resolution-item"><div class="label">入社ハードル</div><div class="val"><span class="fact-tag">食品衛生の知識は入社後</span><span class="fact-tag">文理不問</span><span class="fact-tag">丁寧さ・正確さが重要</span></div></div>
+      </div>
+    </div>
+    <a class="person-link" href="wireframe_interview_detail.html"><div><div class="person-name">小林 ○○</div><div class="person-meta">食品安全・検査グループ ／ 入社2年目</div></div><div class="arrow">インタビューを読む →</div></a>
+  </div>
+</section>
+
+<!-- ⑦ 中間CTA（PHASE 05終了後） -->
+<div class="mid-cta-bar">
+  <div class="mid-cta-text">
+    <strong>もっと詳しく話を聞きたい方へ</strong>
+    まずは説明会で社員と直接話してみる。または、インタビューで仕事のリアルを読む。どちらからでも。
+  </div>
+  <div class="mid-cta-buttons">
+    <a class="mid-cta-btn secondary" href="wireframe_interview_list.html">インタビューを読む</a>
+    <a class="mid-cta-btn primary" href="#">説明会に申し込む</a>
+  </div>
+</div>
+
+<!-- ─── PHASE 06 ─── -->
+<div class="phase-divider">
+  <span class="phase-dot done"></span><span class="phase-arrow">›</span><span class="phase-dot done"></span><span class="phase-arrow">›</span><span class="phase-dot done"></span><span class="phase-arrow">›</span><span class="phase-dot done"></span><span class="phase-arrow">›</span><span class="phase-dot done"></span><span class="phase-arrow">›</span><span class="phase-dot done"></span><span class="phase-arrow">›</span><span class="phase-dot"></span><span class="phase-arrow">›</span><span class="phase-dot"></span><span class="phase-arrow">›</span><span class="phase-dot"></span><span class="phase-arrow">›</span><span class="phase-dot"></span>
+</div>
+<section class="phase-section reverse" id="phase06">
+  <div class="phase-photo">
+    <div class="photo-bg bg-06"></div>
+    <div class="photo-sil"><div class="sil-head" style="width:48px;height:48px"></div><div class="sil-body" style="width:66px;height:88px"></div></div>
+    <div class="photo-caption">写真⑥: 物流センター・SCM管理画面を見ている担当者</div>
+  </div>
+  <div class="phase-content">
+    <div class="phase-badge"><span class="num-badge">PHASE 06</span><span class="job-badge">物流・SCM</span></div>
+    <!-- C: 「25,000台」は出典不明の盛り数字 → 要検証。数字を外し、仕事の本質（設計）を立てるコピーに -->
+    <h2 class="phase-catch">配送ルートを、<br>地図の上で設計する。</h2>
+    <div class="phase-body">
+      <p>全国303の生協へ同時に届けるネットワークを<strong>設計・管理する</strong>仕事だ。倉庫の配置から配送ルートまで、地図の上でインフラを動かす。</p>
+      <p>数字とロジックで考えられる人には、文系でもこの仕事は向いている。DXの波が押し寄せる物流業界において、社会インフラの一角を担う仕事だ。</p>
+    </div>
+    <div class="resolution-box">
+      <h4>この仕事の解像度</h4>
+      <div class="resolution-grid">
+        <div class="resolution-item"><div class="label">1週間のスケジュール</div><div class="val">月: 需要予測データ確認<br>火: 配送計画・センター調整<br>水: 現場ヒアリング<br>木: コスト分析・改善提案<br>金: 次月計画作成</div></div>
+        <div class="resolution-item"><div class="label">入社ハードル</div><div class="val"><span class="fact-tag">文理不問</span><span class="fact-tag">物流経験不要</span><span class="fact-tag">データ活用を現場で習得</span></div></div>
+      </div>
+    </div>
+    <div class="misconception-box">
+      <div class="mc-label">この仕事でよくある誤解</div>
+      <div class="mc-row">
+        <span class="mc-before">「体育会系・現場仕事のイメージ」</span>
+        <span class="mc-arrow">→</span>
+        <span class="mc-after">実際はデータとロジックでインフラを「設計」する仕事。DX化が進む物流の頭脳側を担う。</span>
+      </div>
+    </div>
+    <a class="person-link" href="wireframe_interview_detail.html"><div><div class="person-name">佐藤 ○○</div><div class="person-meta">物流・SCMグループ ／ 入社2年目</div></div><div class="arrow">インタビューを読む →</div></a>
+  </div>
+</section>
+
+<!-- ─── PHASE 07 ─── -->
+<div class="phase-divider">
+  <span class="phase-dot done"></span><span class="phase-arrow">›</span><span class="phase-dot done"></span><span class="phase-arrow">›</span><span class="phase-dot done"></span><span class="phase-arrow">›</span><span class="phase-dot done"></span><span class="phase-arrow">›</span><span class="phase-dot done"></span><span class="phase-arrow">›</span><span class="phase-dot done"></span><span class="phase-arrow">›</span><span class="phase-dot done"></span><span class="phase-arrow">›</span><span class="phase-dot"></span><span class="phase-arrow">›</span><span class="phase-dot"></span><span class="phase-arrow">›</span><span class="phase-dot"></span>
+</div>
+<section class="phase-section" id="phase07">
+  <div class="phase-photo">
+    <div class="photo-bg bg-07"></div>
+    <div class="photo-sil"><div class="sil-head" style="width:50px;height:50px"></div><div class="sil-body" style="width:68px;height:90px"></div></div>
+    <div class="photo-caption">写真⑦: カタログ誌面を確認している編集担当者のデスクシーン</div>
+  </div>
+  <div class="phase-content">
+    <div class="phase-badge"><span class="num-badge">PHASE 07</span><span class="job-badge">カタログ通販・EC事業</span></div>
+    <h2 class="phase-catch">2,000万人へ届けるまでが、<br>仕事だ。</h2>
+    <div class="phase-body">
+      <p>商品が棚に並ぶだけでは終わらない。週1回全国の組合員に届くカタログに掲載し、「この商品のここが良い」を伝える。<strong>商品の生まれた経緯を一番知っている</strong>からこそ、1行のキャッチコピーに深みが出る。</p>
+      <p>紙カタログにとどまらず、ECサイトや定期宅配サービスの企画にも携わる。「届け方」を設計する仕事だ。</p>
+    </div>
+    <div class="resolution-box">
+      <h4>この仕事の解像度</h4>
+      <div class="resolution-grid">
+        <div class="resolution-item"><div class="label">1週間のスケジュール</div><div class="val">月: 掲載商品セレクト<br>火: 撮影ディレクション<br>水: 原稿・キャッチコピー作成<br>木: 誌面チェック・校了<br>金: 翌号企画・振り返り</div></div>
+        <div class="resolution-item"><div class="label">入社ハードル</div><div class="val"><span class="fact-tag">編集経験不要</span><span class="fact-tag">文系大歓迎</span><span class="fact-tag">入社2〜3年目から担当商品あり</span></div></div>
+      </div>
+    </div>
+    <a class="person-link" href="wireframe_interview_detail.html"><div><div class="person-name">加藤 ○○</div><div class="person-meta">カタログ通販・EC事業グループ ／ 入社3年目</div></div><div class="arrow">インタビューを読む →</div></a>
+  </div>
+</section>
+
+<!-- ─── PHASE 08 ─── -->
+<div class="phase-divider">
+  <span class="phase-dot done"></span><span class="phase-arrow">›</span><span class="phase-dot done"></span><span class="phase-arrow">›</span><span class="phase-dot done"></span><span class="phase-arrow">›</span><span class="phase-dot done"></span><span class="phase-arrow">›</span><span class="phase-dot done"></span><span class="phase-arrow">›</span><span class="phase-dot done"></span><span class="phase-arrow">›</span><span class="phase-dot done"></span><span class="phase-arrow">›</span><span class="phase-dot done"></span><span class="phase-arrow">›</span><span class="phase-dot"></span><span class="phase-arrow">›</span><span class="phase-dot"></span>
+</div>
+<section class="phase-section reverse" id="phase08">
+  <div class="phase-photo">
+    <div class="photo-bg bg-08"></div>
+    <div class="photo-sil"><div class="sil-head" style="width:46px;height:46px"></div><div class="sil-body" style="width:64px;height:84px"></div></div>
+    <div class="photo-caption">写真⑧: 生協担当者との商談・提案シーン</div>
+  </div>
+  <div class="phase-content">
+    <div class="phase-badge"><span class="num-badge">PHASE 08</span><span class="job-badge">生協営業</span></div>
+    <h2 class="phase-catch">303の生協と、<br>一緒に売る。</h2>
+    <div class="phase-body">
+      <p>全国303の生協にコープ商品の魅力を提案する。「売り込む」のではなく、<strong>「どう届けるか、一緒に考える」</strong>スタイルの営業だ。</p>
+      <p>商品がどう生まれたかを知っているから、現場の生協担当者に深く話せる。その深さが信頼を生む。入社2年目から担当エリアを持てる。</p>
+    </div>
+    <div class="resolution-box">
+      <h4>この仕事の解像度</h4>
+      <div class="resolution-grid">
+        <div class="resolution-item"><div class="label">1週間のスケジュール</div><div class="val">月: 担当生協への週次報告<br>火: 販促資料作成<br>水: 生協担当者と商談（現地）<br>木: 売上分析・改善提案<br>金: 翌週計画立案</div></div>
+        <div class="resolution-item"><div class="label">入社ハードル</div><div class="val"><span class="fact-tag">営業経験不要</span><span class="fact-tag">出張・現地商談あり</span><span class="fact-tag">入社2年目から担当エリアあり</span></div></div>
+      </div>
+    </div>
+    <a class="person-link" href="wireframe_interview_detail.html"><div><div class="person-name">松本 ○○</div><div class="person-meta">生協営業グループ ／ 入社2年目</div></div><div class="arrow">インタビューを読む →</div></a>
+  </div>
+</section>
+
+<!-- ─── PHASE 09 ─── -->
+<div class="phase-divider">
+  <span class="phase-dot done"></span><span class="phase-arrow">›</span><span class="phase-dot done"></span><span class="phase-arrow">›</span><span class="phase-dot done"></span><span class="phase-arrow">›</span><span class="phase-dot done"></span><span class="phase-arrow">›</span><span class="phase-dot done"></span><span class="phase-arrow">›</span><span class="phase-dot done"></span><span class="phase-arrow">›</span><span class="phase-dot done"></span><span class="phase-arrow">›</span><span class="phase-dot done"></span><span class="phase-arrow">›</span><span class="phase-dot done"></span><span class="phase-arrow">›</span><span class="phase-dot"></span>
+</div>
+<section class="phase-section" id="phase09">
+  <div class="phase-photo">
+    <div class="photo-bg bg-09"></div>
+    <div class="photo-sil"><div class="sil-head" style="width:50px;height:50px"></div><div class="sil-body" style="width:70px;height:92px"></div></div>
+    <div class="photo-caption">写真⑨: 地域生協との会議・連携業務シーン</div>
+  </div>
+  <div class="phase-content">
+    <div class="phase-badge"><span class="num-badge">PHASE 09</span><span class="job-badge">組合員活動推進・社会活動</span></div>
+    <h2 class="phase-catch">303の生協を動かす、<br>縁の下の仕事。</h2>
+    <div class="phase-body">
+      <p>全国の生協の活動を支援し、生協連と生協をつなぐ。食の安全や平和・福祉への取り組みなど、<strong>生協連が社会に果たす役割</strong>をかたちにする仕事でもある。</p>
+      <p>「ここが動くと、303の生協が変わる」。自分の提案が全国に波及することがある。大きな責任でもあり、やりがいでもある。</p>
+    </div>
+    <div class="resolution-box">
+      <h4>この仕事の解像度</h4>
+      <div class="resolution-grid">
+        <div class="resolution-item"><div class="label">1週間のスケジュール</div><div class="val">月: 生協からの問い合わせ対応<br>火: 活動支援資料の作成<br>水: 生協担当者との定例MTG<br>木: 全国向け通知文の作成<br>金: 翌月活動テーマ立案</div></div>
+        <div class="resolution-item"><div class="label">入社ハードル</div><div class="val"><span class="fact-tag">文系大歓迎</span><span class="fact-tag">出張・現地訪問あり</span><span class="fact-tag">社会課題への関心が軸</span></div></div>
+      </div>
+    </div>
+    <div class="real-note">
+      <div class="rn-label">正直なところ ［文言は仮］</div>
+      <p>派手さはない。通知文を作って、調整して、また作る。でも、その一通で全国の生協の動きが変わる日がある。「縁の下」は比喩じゃなくて、本当に下から支えている感覚に近い。</p>
+    </div>
+    <a class="person-link" href="wireframe_interview_detail.html"><div><div class="person-name">伊藤 ○○</div><div class="person-meta">組合員活動推進・社会活動グループ ／ 入社2年目</div></div><div class="arrow">インタビューを読む →</div></a>
+  </div>
+</section>
+
+<!-- ─── PHASE 10 ─── -->
+<div class="phase-divider">
+  <span class="phase-dot done"></span><span class="phase-arrow">›</span><span class="phase-dot done"></span><span class="phase-arrow">›</span><span class="phase-dot done"></span><span class="phase-arrow">›</span><span class="phase-dot done"></span><span class="phase-arrow">›</span><span class="phase-dot done"></span><span class="phase-arrow">›</span><span class="phase-dot done"></span><span class="phase-arrow">›</span><span class="phase-dot done"></span><span class="phase-arrow">›</span><span class="phase-dot done"></span><span class="phase-arrow">›</span><span class="phase-dot done"></span><span class="phase-arrow">›</span><span class="phase-dot done"></span>
+</div>
+<section class="phase-section reverse" id="phase10">
+  <div class="phase-photo">
+    <div class="photo-bg bg-10"></div>
+    <div class="photo-sil"><div class="sil-head" style="width:48px;height:48px"></div><div class="sil-body" style="width:66px;height:88px"></div></div>
+    <div class="photo-caption">写真⑩: システム開発・DXプロジェクトの業務シーン</div>
+  </div>
+  <div class="phase-content">
+    <div class="phase-badge"><span class="num-badge">PHASE 10</span><span class="job-badge">IT・DXシステム開発</span></div>
+    <h2 class="phase-catch">全事業の裏側で、<br>システムが動いている。</h2>
+    <div class="phase-body">
+      <p>物流・商品・CS・会計。生協連の全ての業務がシステムで動く。<strong>内部から全体を見渡せる</strong>、稀有なポジションだ。</p>
+      <p>文系出身でもDXプロジェクトに入社2年目から参加できる。コードを書くより「業務をどう変えるか」を設計する仕事が多い。全事業に関わるシステムを扱うからこそ、生協連の全体像が一番見える。</p>
+    </div>
+    <div class="resolution-box">
+      <h4>この仕事の解像度</h4>
+      <div class="resolution-grid">
+        <div class="resolution-item"><div class="label">1週間のスケジュール</div><div class="val">月: 現行システム課題整理<br>火: 要件定義MTG<br>水: 開発ベンダーとの打ち合わせ<br>木: テスト・動作確認<br>金: 改善提案・ドキュメント整理</div></div>
+        <div class="resolution-item"><div class="label">入社ハードル</div><div class="val"><span class="fact-tag">理系・文系どちらも採用</span><span class="fact-tag">プログラミング経験不問</span><span class="fact-tag">DX推進プロジェクトに早期参加可</span></div></div>
+      </div>
+    </div>
+    <a class="person-link" href="wireframe_interview_detail.html"><div><div class="person-name">渡辺 ○○</div><div class="person-meta">IT・DXシステム開発グループ ／ 入社3年目</div></div><div class="arrow">インタビューを読む →</div></a>
+  </div>
+</section>
+
+<!-- 締めブロック -->
+<div class="closing-block">
+  <h2>10人のインタビューを読む</h2>
+  <p>それぞれのフェーズを担う10人が、生協連で働くことを語る。</p>
+  <a class="closing-btn" href="wireframe_interview_list.html">人を知る →</a>
+  <div style="margin-top: 24px; display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
+    <a class="closing-btn" href="#" style="font-size:12px; padding:10px 28px; border-color: #555; color: #aaa;">説明会に申し込む</a>
+    <a class="closing-btn" href="#" style="font-size:12px; padding:10px 28px; border-color: #555; color: #aaa;">LINE公式で社員の1日を受け取る</a>
+  </div>
+  <p style="margin-top:16px; font-size:11px; color:#555;">まだエントリーでなくていい。まず知るところから。</p>
+</div>
+
+<footer>
+  <span>© 日本生活協同組合連合会</span>
+  <span style="color:#444;font-size:10px">【ワイヤーフレーム】制作: DAYONE</span>
+</footer>
+
+<script>
+  const sections = document.querySelectorAll('[id^="phase"]');
+  const navItems = document.querySelectorAll('.phase-nav-item');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navItems.forEach(n => n.classList.remove('active'));
+        const t = document.querySelector(`.phase-nav-item[href="#${entry.target.id}"]`);
+        if (t) t.classList.add('active');
+      }
+    });
+  }, { threshold: 0.35 });
+  sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>

@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1440">
+<title>【WF】インタビュー詳細 山田○○｜日本生協連 採用サイト</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; color: #1a1a1a; background: #fff; }
+
+  /* ─── グローバルナビ ─── */
+  .gnav {
+    position: fixed; top: 0; left: 0; width: 100%; z-index: 100;
+    background: #fff; border-bottom: 1px solid #ddd;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 48px; height: 60px;
+  }
+  .gnav-logo { font-size: 13px; font-weight: 700; letter-spacing: .08em; color: #333; }
+  .gnav-links { display: flex; gap: 0; height: 100%; }
+  .gnav-item { position: relative; height: 100%; display: flex; align-items: center; padding: 0 20px; }
+  .gnav-item > a { font-size: 12px; color: #555; text-decoration: none; letter-spacing: .04em; white-space: nowrap; }
+  .gnav-item > a.active { color: #1a1a1a; font-weight: 700; }
+  .gnav-item:hover > a { color: #1a1a1a; }
+  .gnav-item::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 2px; background: #1a1a1a; transform: scaleX(0); transition: transform .2s; }
+  .gnav-item:hover::after { transform: scaleX(1); }
+  .gnav-dropdown { position: absolute; top: 60px; left: 50%; transform: translateX(-50%) translateY(-6px); background: #fff; border: 1px solid #e5e5e5; box-shadow: 0 8px 32px rgba(0,0,0,.1); min-width: 200px; padding: 8px 0; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; }
+  .gnav-item:hover .gnav-dropdown { opacity: 1; pointer-events: auto; transform: translateX(-50%) translateY(0); }
+  .gnav-dropdown a { display: block; padding: 11px 24px; font-size: 12px; color: #444; text-decoration: none; letter-spacing: .03em; white-space: nowrap; border-left: 2px solid transparent; transition: background .15s, border-color .15s, color .15s; }
+  .gnav-dropdown a:hover { background: #f5f5f5; border-left-color: #1a1a1a; color: #1a1a1a; }
+  .gnav-dropdown .drop-divider { height: 1px; background: #eee; margin: 4px 0; }
+  .gnav-entry { background: #1a1a1a; color: #fff; font-size: 12px; font-weight: 700; padding: 10px 24px; letter-spacing: .06em; text-decoration: none; white-space: nowrap; flex-shrink: 0; }
+
+  /* ─── ページヘッダー ─── */
+  .page-header {
+    margin-top: 60px;
+    background: #1a1a1a;
+    padding: 40px 120px 36px;
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 40px;
+  }
+  .header-left { flex: 1; }
+  .phase-badge-large {
+    display: inline-flex; align-items: center; gap: 10px; margin-bottom: 14px;
+  }
+  .phase-badge-large .num {
+    background: #fff; color: #1a1a1a;
+    font-size: 10px; font-weight: 800; letter-spacing: .15em;
+    padding: 4px 12px;
+  }
+  .phase-badge-large .label {
+    font-size: 16px; font-weight: 700; color: #fff; letter-spacing: .05em;
+  }
+  .page-header h1 {
+    font-size: 30px; font-weight: 800; color: #fff; line-height: 1.4; margin-bottom: 12px;
+  }
+  .page-header-meta {
+    font-size: 13px; color: #888; line-height: 1.7;
+  }
+  .read-time { font-size: 11px; color: #666; margin-top: 8px; }
+
+  /* 前後ナビ */
+  .prev-next { display: flex; gap: 12px; flex-shrink: 0; }
+  .prev-next a {
+    border: 1px solid #444; color: #aaa;
+    font-size: 11px; font-weight: 700; letter-spacing: .06em;
+    padding: 10px 18px; text-decoration: none;
+    display: flex; flex-direction: column; gap: 3px;
+    transition: all .2s; min-width: 140px;
+  }
+  .prev-next a:hover { border-color: #fff; color: #fff; }
+  .prev-next a .dir { font-size: 9px; color: #555; }
+  .prev-next a .phase-name { font-size: 11px; }
+  .prev-next a .person { font-size: 13px; font-weight: 800; }
+
+  /* ─── メインビジュアル ─── */
+  .main-visual {
+    height: 500px; background: #c0c0c0;
+    display: flex; align-items: flex-end; justify-content: flex-start;
+    padding: 28px 120px;
+    font-size: 12px; color: #888; position: relative;
+  }
+  .main-visual-label {
+    background: rgba(0,0,0,.55); color: #ccc; font-size: 11px;
+    padding: 6px 14px;
+  }
+  .main-visual-placeholder {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+    font-size: 13px; color: #999;
+  }
+
+  /* ─── 本文エリア（2カラム） ─── */
+  .body-wrap { max-width: 1200px; margin: 0 auto; padding: 64px 48px 0; }
+  .body-area {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 64px;
+  }
+
+  /* ─── 左：メインコンテンツ ─── */
+  .main-col { }
+
+  /* プロフィール */
+  .profile-bar {
+    display: flex; align-items: center; gap: 20px;
+    padding-bottom: 32px; border-bottom: 1px solid #e5e5e5; margin-bottom: 48px;
+  }
+  .profile-avatar {
+    width: 72px; height: 72px; border-radius: 50%; background: #ccc; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center; font-size: 10px; color: #888;
+  }
+  .profile-info .name { font-size: 20px; font-weight: 800; color: #1a1a1a; }
+  .profile-info .meta { font-size: 13px; color: #888; margin-top: 5px; line-height: 1.65; }
+
+  /* Q&A */
+  .qa-item { margin-bottom: 0; }
+
+  .q-row {
+    display: flex; align-items: flex-start; gap: 14px;
+    margin-bottom: 22px;
+  }
+  .q-mark {
+    width: 30px; height: 30px; background: #1a1a1a; color: #fff;
+    font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; margin-top: 3px;
+  }
+  .q-text { font-size: 20px; font-weight: 800; color: #1a1a1a; line-height: 1.4; }
+
+  .a-body { margin-bottom: 40px; }
+  .a-body p { font-size: 15px; line-height: 2.05; color: #444; margin-bottom: 18px; }
+  .a-body p:last-child { margin-bottom: 0; }
+  .a-body strong { color: #1a1a1a; font-weight: 700; }
+
+  /* プルクォート */
+  .pull-quote {
+    margin: 32px 0;
+    padding: 28px 36px;
+    background: #f5f5f5;
+    border-left: 3px solid #1a1a1a;
+  }
+  .pull-quote p {
+    font-size: 22px; font-weight: 800; line-height: 1.5;
+    color: #1a1a1a; margin: 0;
+  }
+
+  /* 写真（本文内） */
+  .inline-photo {
+    margin: 40px 0;
+    background: #c8c8c8;
+    height: 360px;
+    display: flex; flex-direction: column; align-items: flex-end; justify-content: flex-end;
+    position: relative;
+  }
+  .inline-photo-placeholder {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+    font-size: 12px; color: #999;
+  }
+  .photo-caption {
+    background: rgba(0,0,0,.55); color: #ccc;
+    font-size: 12px; padding: 8px 16px; width: 100%;
+    line-height: 1.6;
+  }
+
+  /* 一言ミニカード */
+  .mini-card {
+    margin: 40px 0;
+    background: #1a1a1a; color: #fff;
+    padding: 24px 32px;
+    display: flex; align-items: center; gap: 20px;
+  }
+  .mini-card-label {
+    font-size: 10px; font-weight: 700; letter-spacing: .2em; color: #777;
+    white-space: nowrap;
+  }
+  .mini-card-sep { color: #444; font-size: 18px; }
+  .mini-card-text { font-size: 22px; font-weight: 800; color: #fff; }
+
+  /* Q間の区切り */
+  .q-divider { border: none; border-top: 1px solid #e8e8e8; margin: 48px 0; }
+
+  /* ─── 右：サイドコンテンツ ─── */
+  .side-col { }
+  .side-sticky { position: sticky; top: 80px; }
+
+  .side-section { margin-bottom: 40px; }
+  .side-section h3 {
+    font-size: 10px; font-weight: 700; letter-spacing: .2em; color: #aaa;
+    margin-bottom: 16px; padding-bottom: 10px; border-bottom: 1px solid #e8e8e8;
+  }
+
+  /* 入社の決め手（アイコンなし） */
+  .reason-list { display: flex; flex-direction: column; gap: 18px; }
+  .reason-item { }
+  .reason-title { font-size: 12px; font-weight: 700; color: #1a1a1a; margin-bottom: 4px; }
+  .reason-desc { font-size: 13px; color: #555; line-height: 1.7; }
+
+  /* 1日のスケジュール */
+  .schedule-list { display: flex; flex-direction: column; gap: 0; }
+  .schedule-item {
+    display: flex; align-items: flex-start; gap: 14px;
+    padding: 11px 0; border-bottom: 1px solid #f0f0f0;
+  }
+  .schedule-item:last-child { border-bottom: none; }
+  .schedule-time { font-size: 12px; font-weight: 700; color: #999; width: 48px; flex-shrink: 0; }
+  .schedule-line {
+    display: flex; flex-direction: column; align-items: center;
+    flex-shrink: 0; padding-top: 5px;
+  }
+  .schedule-dot { width: 7px; height: 7px; border-radius: 50%; background: #ddd; }
+  .schedule-text { font-size: 12px; color: #444; line-height: 1.65; }
+
+  /* ─── ボトムナビ ─── */
+  .bottom-nav {
+    border-top: 1px solid #e5e5e5; margin-top: 80px;
+    display: grid; grid-template-columns: 1fr 1fr;
+  }
+  .bottom-nav-item {
+    padding: 36px 64px; text-decoration: none; display: flex; flex-direction: column; gap: 6px;
+    transition: background .2s; border-right: 1px solid #e5e5e5;
+  }
+  .bottom-nav-item:last-child { border-right: none; text-align: right; }
+  .bottom-nav-item:hover { background: #f8f8f8; }
+  .bottom-nav-dir { font-size: 10px; font-weight: 700; letter-spacing: .15em; color: #aaa; }
+  .bottom-nav-phase { font-size: 11px; color: #888; }
+  .bottom-nav-name { font-size: 16px; font-weight: 800; color: #1a1a1a; }
+
+  /* ─── クロスリンクバー ─── */
+  .crosslink-bar {
+    background: #f5f5f5; border-top: 1px solid #e0e0e0;
+    padding: 40px 120px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .crosslink-bar-text h3 { font-size: 15px; font-weight: 800; color: #1a1a1a; margin-bottom: 5px; }
+  .crosslink-bar-text p { font-size: 13px; color: #666; line-height: 1.7; }
+  .crosslink-btn {
+    border: 1.5px solid #1a1a1a; color: #1a1a1a; background: #fff;
+    font-size: 12px; font-weight: 700; letter-spacing: .08em;
+    padding: 12px 28px; text-decoration: none; white-space: nowrap;
+    transition: all .2s; flex-shrink: 0; margin-left: 40px;
+  }
+  .crosslink-btn:hover { background: #1a1a1a; color: #fff; }
+
+  /* ─── フッター ─── */
+  footer {
+    background: #111; color: #666; font-size: 11px;
+    padding: 24px 120px; display: flex; justify-content: space-between; align-items: center;
+  }
+
+  /* ③ ネガ開示Q用スタイル（通常QAと同デザイン、アクセントカラーのみ変更） */
+  .q-mark.real { background: #555; }
+  .real-disclosure-note {
+    font-size: 11px; color: #aaa; margin-bottom: 18px; border-left: 2px solid #e0e0e0;
+    padding-left: 12px; line-height: 1.7;
+  }
+
+  /* ⑥ 似た先輩レコメンド（サイドパネル） */
+  .similar-card {
+    display: flex; gap: 12px; align-items: flex-start;
+    padding: 12px 0; border-bottom: 1px solid #f0f0f0; text-decoration: none;
+  }
+  .similar-card:last-child { border-bottom: none; }
+  .similar-avatar {
+    width: 44px; height: 44px; border-radius: 50%; background: #ddd; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center; font-size: 9px; color: #aaa;
+  }
+  .similar-info { flex: 1; }
+  .similar-phase { font-size: 9px; font-weight: 700; letter-spacing: .1em; color: #bbb; margin-bottom: 2px; }
+  .similar-name { font-size: 13px; font-weight: 700; color: #1a1a1a; }
+  .similar-reason { font-size: 11px; color: #888; margin-top: 2px; line-height: 1.5; }
+  .similar-match {
+    font-size: 9px; font-weight: 700; color: #fff; background: #888;
+    padding: 2px 6px; white-space: nowrap; flex-shrink: 0; margin-top: 3px;
+  }
+
+  /* ⑦ 中間CTA（記事中） */
+  .inline-cta {
+    margin: 40px 0; background: #f5f5f5; padding: 24px 28px;
+    display: flex; align-items: center; justify-content: space-between; gap: 20px;
+  }
+  .inline-cta-text { font-size: 13px; color: #555; line-height: 1.7; }
+  .inline-cta-text strong { color: #1a1a1a; display: block; font-size: 14px; margin-bottom: 3px; }
+  .inline-cta-btn {
+    background: #1a1a1a; color: #fff; font-size: 12px; font-weight: 700;
+    padding: 11px 22px; text-decoration: none; white-space: nowrap; flex-shrink: 0;
+    letter-spacing: .06em; transition: background .2s;
+  }
+  .inline-cta-btn:hover { background: #333; }
+  .inline-cta-btn.outline {
+    background: #fff; color: #1a1a1a; border: 1.5px solid #1a1a1a;
+  }
+  .inline-cta-btn.outline:hover { background: #1a1a1a; color: #fff; }
+</style>
+</head>
+<body>
+
+<!-- グローバルナビ -->
+<nav class="gnav">
+  <div class="gnav-logo">日本生活協同組合連合会 採用サイト</div>
+  <div class="gnav-links">
+    <div class="gnav-item">
+      <a href="#">日本生協連とは</a>
+      <div class="gnav-dropdown">
+        <a href="#">使命（ミッション・ビジョン・バリュー）</a>
+        <a href="#">3分で分かる、日本生協連</a>
+        <a href="#">日本生協連の歴史</a>
+      </div>
+    </div>
+    <div class="gnav-item">
+      <a href="wireframe_shokushu.html">仕事を知る</a>
+      <div class="gnav-dropdown">
+        <a href="wireframe_shokushu.html">職種図鑑</a>
+        <a href="wireframe_project.html">プロジェクトストーリー</a>
+      </div>
+    </div>
+    <div class="gnav-item">
+      <a href="wireframe_interview_list.html" class="active">人を知る</a>
+      <div class="gnav-dropdown">
+        <a href="wireframe_interview_list.html">山田 花子｜商品開発</a>
+        <a href="wireframe_interview_list.html">鈴木 一郎｜バイヤー</a>
+        <a href="wireframe_interview_list.html">田中 さくら｜システム開発</a>
+        <a href="wireframe_interview_list.html">佐藤 健太｜SCM・物流</a>
+        <a href="wireframe_interview_list.html">伊藤 みなみ｜データ分析</a>
+        <a href="wireframe_interview_list.html">渡辺 拓海｜生協支援</a>
+        <a href="wireframe_interview_list.html">中村 絵里｜品質管理</a>
+        <a href="wireframe_interview_list.html">小林 翔｜コーポレート</a>
+        <a href="wireframe_interview_list.html">松本 あおい｜マーケティング</a>
+        <a href="wireframe_interview_list.html">加藤 大輝｜政策・渉外</a>
+        <div class="drop-divider"></div>
+        <a href="wireframe_interview_list.html">インタビュー一覧を見る →</a>
+      </div>
+    </div>
+    <div class="gnav-item">
+      <a href="#">働く環境</a>
+      <div class="gnav-dropdown">
+        <a href="#">キャリアパス</a>
+        <a href="#">働く環境／制度</a>
+      </div>
+    </div>
+    <div class="gnav-item">
+      <a href="#">採用情報</a>
+      <div class="gnav-dropdown">
+        <a href="#">選考フロー</a>
+        <a href="#">募集要項</a>
+        <a href="#">エントリー</a>
+      </div>
+    </div>
+  </div>
+  <a class="gnav-entry" href="#">エントリー</a>
+</nav>
+
+<!-- ページヘッダー -->
+<div class="page-header">
+  <div class="header-left">
+    <div class="phase-badge-large">
+      <span class="num">PHASE 04</span>
+      <span class="label">磨く / 品質保証</span>
+    </div>
+    <h1>「これでいい」と言えるのは、<br>自分だけだと気づいた。</h1>
+    <div class="page-header-meta">
+      山田 ○○ ／ 品質保証グループ ／ 入社1年目（2025年入協）
+    </div>
+    <div class="read-time">このインタビューは約4分で読めます</div>
+  </div>
+  <div class="prev-next">
+    <a href="#">
+      <span class="dir">← 前の人</span>
+      <span class="phase-name">PHASE 03 ／ 発注する</span>
+      <span class="person">髙橋 ○○</span>
+    </a>
+    <a href="#">
+      <span class="dir">次の人 →</span>
+      <span class="phase-name">PHASE 05 ／ 証明する</span>
+      <span class="person">小林 ○○</span>
+    </a>
+  </div>
+</div>
+
+<!-- メインビジュアル（写真①） -->
+<div class="main-visual">
+  <div class="main-visual-placeholder">[写真①: 品質検査の業務シーン ― 試作品を手に取って確認している場面]</div>
+  <div class="main-visual-label">写真①: 品質保証グループ / 業務シーン</div>
+</div>
+
+<!-- 本文エリア -->
+<div class="body-wrap">
+  <div class="body-area">
+
+    <!-- 左：メインコンテンツ -->
+    <div class="main-col">
+
+      <!-- プロフィール -->
+      <div class="profile-bar">
+        <div class="profile-avatar">顔写真</div>
+        <div class="profile-info">
+          <div class="name">山田 ○○</div>
+          <div class="meta">品質保証グループ ／ 入社1年目（2025年入協）<br>○○大学文学部卒 ／ 食品の専門知識なしで入協</div>
+        </div>
+      </div>
+
+      <!-- Q1 -->
+      <div class="qa-item">
+        <div class="q-row">
+          <div class="q-mark">Q</div>
+          <div class="q-text">自分の仕事が2,000万人に届いていると感じる瞬間はありますか？</div>
+        </div>
+        <div class="a-body">
+          <p>自分が検査を担当した商品が、実際に生協の宅配カタログに載ったとき。親に電話したら「あ、これ先週注文したよ」って言われたんです。</p>
+          <p>「3,000万人」という数字は頭ではわかっていても、実感するのは難しいんですよね。でも親からその一言を聞いたとき、急に数字が人に変わった気がして。自分がNGを出して何度も修正させた部分が、今この人たちの食卓にある、という感覚は、スーパーで働いていたら絶対なかったと思います。</p>
+          <p>品質保証は「通す・落とす」という判断をする仕事ですが、その判断の先に何千万もの顔があると思うと、一件一件が全然軽くなれない。ただそれが、逆にこの仕事のやりがいだとも思っています。</p>
+        </div>
+      </div>
+
+      <!-- 写真② -->
+      <div class="inline-photo">
+        <div class="inline-photo-placeholder">[写真②: 同僚（別職種）との打ち合わせシーン ― 商品企画グループのメンバーとミーティング中]</div>
+        <div class="photo-caption">写真②: 商品企画グループとの打ち合わせ。「企画の人が、なぜその商品を作りたいと思ったかを知ると、NGを出すときの言葉が変わる。」</div>
+      </div>
+
+      <hr class="q-divider">
+
+      <!-- Q2 -->
+      <div class="qa-item">
+        <div class="q-row">
+          <div class="q-mark">Q</div>
+          <div class="q-text">「利益より必要性」という判断軸を実感したことはありますか？</div>
+        </div>
+        <div class="a-body">
+          <p>原料コストが上がって、仕様を少し変えれば価格を抑えられるという話が出たことがあります。でもその変更は品質基準ギリギリで、上司が「これは変えない」と判断した。</p>
+          <p>一般的な企業だったら通ってしまいそうな変更でも、<strong>生協連ではその判断ができる</strong>。利益を守るためではなく、「この商品を使う人に何を渡すか」という基準で動いている。</p>
+        </div>
+
+        <!-- プルクォート -->
+        <div class="pull-quote">
+          <p>「利益を守るためじゃなく、<br>この商品を使う人に何を渡すかで、決まる。」</p>
+        </div>
+
+        <div class="a-body">
+          <p>入社してから一番「ここは違う」と感じた場面でした。それが生協連という組織の軸なんだ、と実感したというか。口で言われるよりも、実際に判断が下される場面で見た方が、ずっとリアルに感じられました。</p>
+        </div>
+      </div>
+
+      <!-- 写真③ -->
+      <div class="inline-photo">
+        <div class="inline-photo-placeholder">[写真③: 業務の細部シーン ― 検査結果のデータを見ながら記録している手元]</div>
+        <div class="photo-caption">写真③: 検査記録の確認。この日、同じ試作品に対して7回目の評価だった。</div>
+      </div>
+
+      <hr class="q-divider">
+
+      <!-- Q3 -->
+      <div class="qa-item">
+        <div class="q-row">
+          <div class="q-mark">Q</div>
+          <div class="q-text">なぜ日本生協連に入ったのですか？</div>
+        </div>
+        <div class="a-body">
+          <p>就活のとき、「仕事の動機が社会貢献であってほしい」という気持ちが強かった。でも、社会貢献を掲げている企業は多くて、何が本当に違うのかがよくわからなかった。</p>
+          <p>生協連を知ったのは説明会のときで、「組合員の声を11万件集めて、それを元に商品を作る」という話を聞いたとき、<strong>「これは仕組みとして社会貢献が組み込まれている」</strong>と感じた。理念ではなく、構造として。そこが決め手でした。</p>
+          <p>あと、先輩社員が「3年目でこういう判断をした」という話をしてくれて、若手でも本当に動ける組織なんだ、と思えたのも大きかったです。</p>
+        </div>
+      </div>
+
+      <!-- 写真④ -->
+      <div class="inline-photo">
+        <div class="inline-photo-placeholder">[写真④: 職場の休憩シーン or 廊下での会話 ― 人間味が伝わるカジュアルなショット]</div>
+        <div class="photo-caption">写真④: 昼休みの一コマ。「仕事の話じゃなくても、他の部署の人と話す機会が多い組織だと思う。」</div>
+      </div>
+
+      <hr class="q-divider">
+
+      <!-- Q4 -->
+      <div class="qa-item">
+        <div class="q-row">
+          <div class="q-mark">Q</div>
+          <div class="q-text">学生時代の自分に、この仕事を一言で説明するとしたら？</div>
+        </div>
+        <div class="a-body">
+          <p>「基準を持って、守る仕事」、かな。</p>
+          <p>学生のとき、品質保証って「検査するだけ」のイメージがあって、地味だと思っていた。でも実際は、<strong>「何をOKとするか」の基準を設計することが仕事の中心</strong>で、そこには判断力と責任が要る。</p>
+          <p>「誰かを守る仕事がしたい」という気持ちがあったとしたら、これはその仕事だと言いたい。ただ守る対象が「組合員」で、その数が3,000万人というスケールなだけで。</p>
+        </div>
+      </div>
+
+      <!-- 一言ミニカード -->
+      <div class="mini-card">
+        <div class="mini-card-label">学生時代の自分へ、一言で言うなら</div>
+        <div class="mini-card-sep">→</div>
+        <div class="mini-card-text">「基準を守る人が、3,000万人を守る。」</div>
+      </div>
+
+      <hr class="q-divider">
+
+      <!-- ③ ネガ開示Q：入社前の不安・ギャップ -->
+      <div class="qa-item">
+        <div class="q-row">
+          <div class="q-mark real">Q</div>
+          <div class="q-text">入社前に不安だったこと、入社後に「想像と違った」と感じたことはありますか？</div>
+        </div>
+        <div class="a-body">
+          <div class="real-disclosure-note">※ 良いことだけでなく、リアルな声をお伝えしています。</div>
+          <p>一番不安だったのは「意思決定の遅さ」でした。組合員が主役の組織なので、商品1つ変更するにも関係者が多くて、スピード感が民間企業と全然違う。最初の半年はもどかしかった。</p>
+          <p>入社後に「あ、違ったな」と思ったのは、<strong>専門知識のキャッチアップが思ったより時間がかかること</strong>。「文理不問」とは言われていましたが、入社してみると先輩たちの食品知識の深さにびっくりした。3ヶ月はとにかく必死でした。</p>
+          <p>でも同時に、「生協連ではNGを出せる」という事実は入社してすぐ実感できた。前の試作品よりコストが上がっても「品質のために変えない」という判断が普通に通る。そのギャップは良い方向だった。</p>
+        </div>
+
+        <!-- ⑦ 中間CTA（ネガ開示Qの直後：信頼を得た段階で次のアクションへ） -->
+        <div class="inline-cta">
+          <div class="inline-cta-text">
+            <strong>もっとリアルな話を聞きたい方へ</strong>
+            社員との座談会では、インタビューで語れないこともフラットに話します。
+          </div>
+          <div style="display:flex;gap:10px;flex-shrink:0;">
+            <a class="inline-cta-btn outline" href="#">説明会を見る</a>
+            <a class="inline-cta-btn" href="#">座談会に申し込む</a>
+          </div>
+        </div>
+      </div>
+
+      <hr class="q-divider">
+
+      <!-- Q5 -->
+      <div class="qa-item">
+        <div class="q-row">
+          <div class="q-mark">Q</div>
+          <div class="q-text">今の職種に就く前に、食品や配合の知識はありましたか？</div>
+        </div>
+        <div class="a-body">
+          <p>まったくありませんでした。文学部出身で、食品に関わる授業は一切取っていない。</p>
+          <p>入社してから、食品添加物の基礎とか、アレルギー表示のルールとか、検査の方法とか、全部ゼロから学びました。最初の3ヶ月はわからないことだらけで、正直しんどかった。でも「知識は入ってから身につける」という環境がちゃんとあって、OJTと研修でカバーできた。</p>
+          <p><strong>「理系でないと無理」は完全に誤解</strong>です。必要なのは、知識より「この商品を消費者の立場で見られるか」という視点だと、今は思っています。むしろ食品の専門家でない方が、消費者の目線を保てる部分もある。</p>
+        </div>
+      </div>
+
+      <!-- 写真⑤ -->
+      <div class="inline-photo" style="height:300px">
+        <div class="inline-photo-placeholder">[写真⑤: ポートレート ― 少しリラックスした笑顔のあるショット]</div>
+        <div class="photo-caption">写真⑤</div>
+      </div>
+
+    </div><!-- /main-col -->
+
+    <!-- 右：サイドコンテンツ -->
+    <div class="side-col">
+      <div class="side-sticky">
+
+        <div class="side-section">
+          <h3>入社の決め手</h3>
+          <div class="reason-list">
+            <div class="reason-item">
+              <div class="reason-title">仕組みとしての社会貢献</div>
+              <div class="reason-desc">理念ではなく、11万件の声を商品にする構造として社会貢献が組み込まれている点。</div>
+            </div>
+            <div class="reason-item">
+              <div class="reason-title">若手でも動ける実感</div>
+              <div class="reason-desc">説明会で聞いた「入社3年目でこういう判断をした」という先輩の話が決め手に。</div>
+            </div>
+            <div class="reason-item">
+              <div class="reason-title">ローテーションで広く経験</div>
+              <div class="reason-desc">品質保証だけでなく、企画・営業・物流など複数の部署を経験できる点。</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ⑥ 自己投影：あなたに近い先輩レコメンド -->
+        <div class="side-section">
+          <h3>山田さんと似た背景の先輩</h3>
+          <a class="similar-card" href="#">
+            <div class="similar-avatar">顔</div>
+            <div class="similar-info">
+              <div class="similar-phase">PHASE 02 ／ 企画する</div>
+              <div class="similar-name">鈴木 ○○</div>
+              <div class="similar-reason">文学部卒 ／ 食品知識ゼロで入協 ／ 入社2年目で商品担当</div>
+            </div>
+            <div class="similar-match">文系×ゼロ知識</div>
+          </a>
+          <a class="similar-card" href="#">
+            <div class="similar-avatar">顔</div>
+            <div class="similar-info">
+              <div class="similar-phase">PHASE 08 ／ 売る</div>
+              <div class="similar-name">松本 ○○</div>
+              <div class="similar-reason">商学部卒 ／「社会貢献と安定の両立」が入社理由</div>
+            </div>
+            <div class="similar-match">社会貢献志望</div>
+          </a>
+        </div>
+
+        <div class="side-section">
+          <h3>ある1日のスケジュール</h3>
+          <div class="schedule-list">
+            <div class="schedule-item">
+              <div class="schedule-time">9:00</div>
+              <div class="schedule-line"><div class="schedule-dot"></div></div>
+              <div class="schedule-text">出社・メールと試作品の受取確認</div>
+            </div>
+            <div class="schedule-item">
+              <div class="schedule-time">10:00</div>
+              <div class="schedule-line"><div class="schedule-dot"></div></div>
+              <div class="schedule-text">試作品の官能評価（試食）<br>評価シートに記録</div>
+            </div>
+            <div class="schedule-item">
+              <div class="schedule-time">11:30</div>
+              <div class="schedule-line"><div class="schedule-dot"></div></div>
+              <div class="schedule-text">評価結果の整理・上長共有<br>NGの場合は改善依頼文を作成</div>
+            </div>
+            <div class="schedule-item">
+              <div class="schedule-time">13:00</div>
+              <div class="schedule-line"><div class="schedule-dot"></div></div>
+              <div class="schedule-text">昼休憩</div>
+            </div>
+            <div class="schedule-item">
+              <div class="schedule-time">14:00</div>
+              <div class="schedule-line"><div class="schedule-dot"></div></div>
+              <div class="schedule-text">メーカーへ電話・改善依頼<br>次回試作の日程調整</div>
+            </div>
+            <div class="schedule-item">
+              <div class="schedule-time">15:30</div>
+              <div class="schedule-line"><div class="schedule-dot"></div></div>
+              <div class="schedule-text">別商品の規格書チェック<br>法務・表示部門と確認</div>
+            </div>
+            <div class="schedule-item">
+              <div class="schedule-time">17:30</div>
+              <div class="schedule-line"><div class="schedule-dot"></div></div>
+              <div class="schedule-text">翌日の試食準備・退社</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div><!-- /side-col -->
+
+  </div><!-- /body-area -->
+</div><!-- /body-wrap -->
+
+<!-- ボトムナビ -->
+<div class="bottom-nav">
+  <a class="bottom-nav-item" href="#">
+    <div class="bottom-nav-dir">← 前の人</div>
+    <div class="bottom-nav-phase">PHASE 03 ／ 発注する</div>
+    <div class="bottom-nav-name">髙橋 ○○</div>
+  </a>
+  <a class="bottom-nav-item" href="#">
+    <div class="bottom-nav-dir">次の人 →</div>
+    <div class="bottom-nav-phase">PHASE 05 ／ 証明する</div>
+    <div class="bottom-nav-name">小林 ○○</div>
+  </a>
+</div>
+
+<!-- クロスリンクバー -->
+<div class="crosslink-bar">
+  <div class="crosslink-bar-text">
+    <h3>山田さんが担当した「磨く」という仕事をもっと詳しく知る</h3>
+    <p>品質保証グループの1週間のスケジュール・必要なスキル・入社ハードルをまとめています。</p>
+  </div>
+  <a class="crosslink-btn" href="wireframe_shokushu.html#phase04">仕事を知る → PHASE 04</a>
+</div>
+
+<footer>
+  <span>© 日本生活協同組合連合会</span>
+  <span style="color:#444;font-size:10px">【ワイヤーフレーム】制作: DAYONE</span>
+</footer>
+
+</body>
+</html>

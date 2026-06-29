@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1440">
+<title>【WF】プロジェクトストーリー｜日本生協連 採用サイト</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; color: #1a1a1a; background: #fff; }
+
+  /* GNAV */
+  .gnav {
+    position: fixed; top: 0; left: 0; width: 100%; z-index: 100;
+    background: #fff; border-bottom: 1px solid #ddd;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 48px; height: 60px;
+  }
+  .gnav-logo { font-size: 13px; font-weight: 700; letter-spacing: .08em; color: #333; }
+  .gnav-links { display: flex; gap: 0; height: 100%; }
+  .gnav-item { position: relative; height: 100%; display: flex; align-items: center; padding: 0 20px; }
+  .gnav-item > a { font-size: 12px; color: #555; text-decoration: none; letter-spacing: .04em; white-space: nowrap; }
+  .gnav-item > a.active { color: #1a1a1a; font-weight: 700; }
+  .gnav-item:hover > a { color: #1a1a1a; }
+  .gnav-item::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 2px; background: #1a1a1a; transform: scaleX(0); transition: transform .2s; }
+  .gnav-item:hover::after { transform: scaleX(1); }
+  .gnav-dropdown { position: absolute; top: 60px; left: 50%; transform: translateX(-50%) translateY(-6px); background: #fff; border: 1px solid #e5e5e5; box-shadow: 0 8px 32px rgba(0,0,0,.1); min-width: 200px; padding: 8px 0; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; }
+  .gnav-item:hover .gnav-dropdown { opacity: 1; pointer-events: auto; transform: translateX(-50%) translateY(0); }
+  .gnav-dropdown a { display: block; padding: 11px 24px; font-size: 12px; color: #444; text-decoration: none; letter-spacing: .03em; white-space: nowrap; border-left: 2px solid transparent; transition: background .15s, border-color .15s, color .15s; }
+  .gnav-dropdown a:hover { background: #f5f5f5; border-left-color: #1a1a1a; color: #1a1a1a; }
+  .gnav-dropdown .drop-divider { height: 1px; background: #eee; margin: 4px 0; }
+  .gnav-entry { background: #1a1a1a; color: #fff; font-size: 12px; font-weight: 700; padding: 10px 24px; letter-spacing: .06em; text-decoration: none; white-space: nowrap; flex-shrink: 0; }
+
+  /* HERO */
+  .hero {
+    margin-top: 60px; min-height: 520px;
+    background: linear-gradient(155deg, #1e1e1e 0%, #2c2c2c 45%, #383838 75%, #242424 100%);
+    color: #fff; padding: 72px 120px 56px;
+    display: flex; flex-direction: column; justify-content: center; position: relative; overflow: hidden;
+  }
+  .hero-label { font-size: 11px; font-weight: 700; letter-spacing: .25em; color: #888; margin-bottom: 20px; }
+  .hero h1 { font-size: 52px; font-weight: 800; line-height: 1.3; margin-bottom: 22px; max-width: 820px; }
+  .hero-lead { font-size: 15px; line-height: 1.9; color: #bbb; max-width: 640px; margin-bottom: 40px; }
+  .hero-photo-note { position: absolute; right: 120px; bottom: 24px; font-size: 10px; color: rgba(255,255,255,.35); }
+  .hero-facts { display: flex; gap: 0; }
+  .hero-fact { padding-right: 44px; margin-right: 44px; border-right: 1px solid #444; }
+  .hero-fact:last-child { border-right: none; }
+  .hero-fact .n { font-size: 34px; font-weight: 800; line-height: 1; }
+  .hero-fact .n span { font-size: 15px; font-weight: 400; color: #999; margin-left: 3px; }
+  .hero-fact .l { font-size: 11px; color: #888; margin-top: 8px; line-height: 1.6; }
+
+  /* 関わった仕事チェーン */
+  .chain {
+    background: #f5f5f5; border-bottom: 1px solid #e0e0e0;
+    padding: 22px 120px; display: flex; align-items: center; gap: 0; overflow-x: auto;
+  }
+  .chain-intro { font-size: 11px; font-weight: 700; color: #888; letter-spacing: .1em; margin-right: 24px; white-space: nowrap; }
+  .chain-item { text-align: center; flex-shrink: 0; }
+  .chain-num { font-size: 9px; color: #aaa; letter-spacing: .1em; }
+  .chain-name { font-size: 12px; font-weight: 700; color: #444; margin-top: 2px; white-space: nowrap; }
+  .chain-arrow { color: #ccc; font-size: 14px; margin: 0 14px; flex-shrink: 0; }
+  .chain-loop { color: #999; font-size: 11px; font-weight: 700; margin-left: 18px; white-space: nowrap; }
+
+  /* 章の進行ドット */
+  .ch-divider { display: flex; align-items: center; justify-content: center; padding: 16px 0; background: #fafafa; gap: 7px; }
+  .ch-dot { width: 7px; height: 7px; border-radius: 50%; background: #ddd; }
+  .ch-dot.done { background: #1a1a1a; }
+  .ch-line { width: 22px; height: 1px; background: #ddd; }
+
+  /* CHAPTER */
+  .chapter { display: grid; grid-template-columns: 1fr 1fr; min-height: 520px; border-bottom: 1px solid #eee; }
+  .chapter.alt { direction: rtl; }
+  .chapter.alt > * { direction: ltr; }
+
+  .ch-photo { position: relative; overflow: hidden; min-height: 420px; display: flex; align-items: flex-end; }
+  .ch-photo .bg { position: absolute; inset: 0; }
+  .bg-a { background: linear-gradient(145deg, #b0b0b0, #d4d4d4 60%, #bcbcbc); }
+  .bg-b { background: linear-gradient(160deg, #c4c4c4, #aaaaaa 55%, #cccccc); }
+  .bg-c { background: linear-gradient(125deg, #d0d0d0, #b4b4b4 45%, #d8d8d8); }
+  .bg-d { background: linear-gradient(150deg, #a6a6a6, #cccccc 55%, #b4b4b4); }
+  .bg-e { background: linear-gradient(135deg, #d2d2d2, #bababa 50%, #c8c8c8); }
+  .bg-f { background: linear-gradient(140deg, #b6b6b6, #d2d2d2 55%, #bcbcbc); }
+  .bg-g { background: linear-gradient(150deg, #c8c8c8, #aeaeae 55%, #d2d2d2); }
+  .ch-cap { position: relative; z-index: 1; background: rgba(0,0,0,.45); color: rgba(255,255,255,.78); font-size: 11px; padding: 8px 20px; line-height: 1.6; }
+
+  .ch-content { padding: 64px 60px; display: flex; flex-direction: column; justify-content: center; background: #fff; }
+  .ch-badge { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 20px; }
+  .ch-badge .num { background: #1a1a1a; color: #fff; font-size: 10px; font-weight: 700; letter-spacing: .15em; padding: 4px 11px; }
+  .ch-badge .phase { border: 1px solid #bbb; color: #666; font-size: 11px; font-weight: 600; letter-spacing: .06em; padding: 4px 12px; }
+  .ch-badge .who { font-size: 11px; color: #999; }
+  .ch-catch { font-size: 24px; font-weight: 800; line-height: 1.45; color: #1a1a1a; margin-bottom: 22px; }
+  .ch-body p { font-size: 14px; line-height: 1.95; color: #444; margin-bottom: 13px; }
+  .ch-body .ph-note { font-size: 11px; color: #bbb; }
+  .bar { background: #efefef; border-radius: 4px; height: 10px; margin-bottom: 9px; }
+
+  /* 生声（一人称コメント・地の文と区別する静かな扱い） */
+  .voice { margin: 18px 0 2px; padding-left: 14px; border-left: 2px solid #d6d6d6; }
+  .voice p { font-size: 13px; line-height: 1.9; color: #555; margin-bottom: 0; }
+  .voice .vn { display: block; margin-top: 7px; font-size: 11px; font-weight: 700; color: #999; letter-spacing: .04em; }
+
+  .fact-chip { display: inline-flex; align-items: baseline; gap: 8px; background: #f5f5f5; border: 1px solid #e3e3e3; padding: 10px 16px; margin-top: 22px; }
+  .fact-chip .fn { font-size: 22px; font-weight: 800; color: #1a1a1a; }
+  .fact-chip .fl { font-size: 11px; color: #777; }
+
+  .pull-quote { margin: 24px 0 0; padding: 22px 28px; background: #f5f5f5; border-left: 3px solid #1a1a1a; }
+  .pull-quote p { font-size: 20px; font-weight: 800; line-height: 1.5; color: #1a1a1a; }
+
+  /* 失敗の章（強調） */
+  .chapter.fail .ch-content { background: #1a1a1a; }
+  .chapter.fail .ch-catch { color: #fff; }
+  .chapter.fail .ch-body p { color: #bbb; }
+  .chapter.fail .voice { border-left-color: #555; }
+  .chapter.fail .voice p { color: #ccc; }
+  .chapter.fail .voice .vn { color: #888; }
+  .chapter.fail .ch-badge .phase { border-color: #555; color: #aaa; }
+  .chapter.fail .ch-badge .who { color: #777; }
+  .chapter.fail .bar { background: #2e2e2e; }
+  .chapter.fail .fact-chip { background: #2a2a2a; border-color: #3a3a3a; }
+  .chapter.fail .fact-chip .fn { color: #fff; }
+  .chapter.fail .fact-chip .fl { color: #999; }
+  .chapter.fail .pull-quote { background: #2a2a2a; border-left-color: #fff; }
+  .chapter.fail .pull-quote p { color: #fff; }
+
+  /* 締め（理念×仕事） */
+  .closing { background: #fff; padding: 80px 120px; border-top: 3px solid #1a1a1a; text-align: center; }
+  .closing .cl-label { font-size: 11px; font-weight: 700; letter-spacing: .2em; color: #999; margin-bottom: 20px; }
+  .closing h2 { font-size: 32px; font-weight: 800; line-height: 1.5; color: #1a1a1a; margin-bottom: 18px; }
+  .closing p { font-size: 14px; line-height: 1.9; color: #555; max-width: 620px; margin: 0 auto; }
+
+  /* CTA */
+  .cta-row { background: #f5f5f5; border-top: 1px solid #e0e0e0; padding: 48px 120px; display: flex; align-items: center; justify-content: space-between; gap: 32px; }
+  .cta-row .cta-text { font-size: 13px; color: #555; line-height: 1.7; }
+  .cta-row .cta-text strong { display: block; font-size: 17px; font-weight: 800; color: #1a1a1a; margin-bottom: 4px; }
+  .cta-buttons { display: flex; gap: 12px; flex-shrink: 0; flex-wrap: wrap; }
+  .cta-btn { font-size: 12px; font-weight: 700; letter-spacing: .06em; padding: 13px 26px; text-decoration: none; white-space: nowrap; }
+  .cta-btn.primary { background: #1a1a1a; color: #fff; }
+  .cta-btn.secondary { border: 1.5px solid #1a1a1a; color: #1a1a1a; background: #fff; }
+
+  footer { background: #111; color: #666; font-size: 11px; padding: 24px 120px; display: flex; justify-content: space-between; align-items: center; }
+</style>
+</head>
+<body>
+
+<nav class="gnav">
+  <div class="gnav-logo">日本生活協同組合連合会 採用サイト</div>
+  <div class="gnav-links">
+    <div class="gnav-item">
+      <a href="#">日本生協連とは</a>
+      <div class="gnav-dropdown">
+        <a href="#">使命（ミッション・ビジョン・バリュー）</a>
+        <a href="#">3分で分かる、日本生協連</a>
+        <a href="#">日本生協連の歴史</a>
+      </div>
+    </div>
+    <div class="gnav-item">
+      <a href="wireframe_shokushu.html">仕事を知る</a>
+      <div class="gnav-dropdown">
+        <a href="wireframe_shokushu.html">職種図鑑</a>
+        <a href="wireframe_project.html" class="active">プロジェクトストーリー</a>
+      </div>
+    </div>
+    <div class="gnav-item">
+      <a href="wireframe_interview_list.html">人を知る</a>
+      <div class="gnav-dropdown">
+        <a href="wireframe_interview_list.html">山田 花子｜商品開発</a>
+        <a href="wireframe_interview_list.html">鈴木 一郎｜バイヤー</a>
+        <a href="wireframe_interview_list.html">田中 さくら｜システム開発</a>
+        <a href="wireframe_interview_list.html">佐藤 健太｜SCM・物流</a>
+        <a href="wireframe_interview_list.html">伊藤 みなみ｜データ分析</a>
+        <a href="wireframe_interview_list.html">渡辺 拓海｜生協支援</a>
+        <a href="wireframe_interview_list.html">中村 絵里｜品質管理</a>
+        <a href="wireframe_interview_list.html">小林 翔｜コーポレート</a>
+        <a href="wireframe_interview_list.html">松本 あおい｜マーケティング</a>
+        <a href="wireframe_interview_list.html">加藤 大輝｜政策・渉外</a>
+        <div class="drop-divider"></div>
+        <a href="wireframe_interview_list.html">インタビュー一覧を見る →</a>
+      </div>
+    </div>
+    <div class="gnav-item">
+      <a href="#">働く環境</a>
+      <div class="gnav-dropdown">
+        <a href="#">キャリアパス</a>
+        <a href="#">働く環境／制度</a>
+      </div>
+    </div>
+    <div class="gnav-item">
+      <a href="#">採用情報</a>
+      <div class="gnav-dropdown">
+        <a href="#">選考フロー</a>
+        <a href="#">募集要項</a>
+        <a href="#">エントリー</a>
+      </div>
+    </div>
+  </div>
+  <a class="gnav-entry" href="#">エントリー</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-label">PRODUCT STORY / 商品開発密着 ［題材は仮ダミー］</div>
+  <h1>減塩でも、ちゃんとおいしい。<br>あるハンバーグの、8ヶ月。</h1>
+  <p class="hero-lead">「もう少し減塩のハンバーグがほしい」。組合員の一通の声から始まった開発が、何度の試作と、どんな判断を経て、全国の食卓に並んだのか。ひとつの商品を、声を集める人から届ける人まで追いかけたドキュメント。</p>
+  <div class="hero-facts">
+    <div class="hero-fact"><div class="n">8<span>ヶ月</span></div><div class="l">企画から発売まで</div></div>
+    <div class="hero-fact"><div class="n">7<span>回</span></div><div class="l">試作の回数</div></div>
+    <div class="hero-fact"><div class="n">3<span>回</span></div><div class="l">出した「NG」</div></div>
+    <div class="hero-fact"><div class="n">5<span>職種</span></div><div class="l">関わった仕事</div></div>
+  </div>
+  <div class="hero-photo-note">写真: 完成した商品のメインビジュアル（全面大判）</div>
+</section>
+
+<!-- 関わった仕事チェーン -->
+<div class="chain">
+  <span class="chain-intro">この物語に登場する仕事</span>
+  <div class="chain-item"><div class="chain-num">01</div><div class="chain-name">声を集める</div></div>
+  <span class="chain-arrow">→</span>
+  <div class="chain-item"><div class="chain-num">02</div><div class="chain-name">企画する</div></div>
+  <span class="chain-arrow">→</span>
+  <div class="chain-item"><div class="chain-num">03</div><div class="chain-name">発注する</div></div>
+  <span class="chain-arrow">→</span>
+  <div class="chain-item"><div class="chain-num">04</div><div class="chain-name">磨く</div></div>
+  <span class="chain-arrow">→</span>
+  <div class="chain-item"><div class="chain-num">06</div><div class="chain-name">届ける</div></div>
+  <span class="chain-loop">↺ そして、また声が返ってくる</span>
+</div>
+
+<!-- 第1章 声 -->
+<div class="ch-divider"><span class="ch-dot done"></span><span class="ch-line"></span><span class="ch-dot"></span><span class="ch-line"></span><span class="ch-dot"></span><span class="ch-line"></span><span class="ch-dot"></span><span class="ch-line"></span><span class="ch-dot"></span><span class="ch-line"></span><span class="ch-dot"></span><span class="ch-line"></span><span class="ch-dot"></span></div>
+<section class="chapter">
+  <div class="ch-photo"><div class="bg bg-a"></div><div class="ch-cap">写真: 組合員アンケートを読み込む田中（01 声を集める）</div></div>
+  <div class="ch-content">
+    <div class="ch-badge"><span class="num">第1章</span><span class="phase">01 声を集める</span><span class="who">田中 ○○ / 組合員活動・MR</span></div>
+    <h2 class="ch-catch">11万件のうちの、<br>たった一通から始まった。</h2>
+    <div class="ch-body">
+      <p>田中の仕事は、年間11万件の声を読んで分類し、「次に必要なもの」の兆しを拾うこと。この時拾ったのは減塩の声だった。既存の減塩品には「味がもの足りない」の評価が並ぶ。一件なら流すが、同じ不満が何十件も続いた。田中はそれを一本のレポートにまとめ、企画担当の鈴木に渡した。</p>
+      <div class="voice"><p>「正直、最初は『また減塩か』くらいに思ってたんです。でも同じ声が積み重なると、無視できない。この“まだ満たされてない不満”を見つけるのが、一番むずかしくて、一番おもしろいところで。」</p><span class="vn">— 田中（声を集める）</span></div>
+    </div>
+    <div class="fact-chip"><span class="fn">11<span style="font-size:13px;font-weight:400">万件</span></span><span class="fl">年間に届く組合員の声</span></div>
+  </div>
+</section>
+
+<!-- 第2章 企画 -->
+<div class="ch-divider"><span class="ch-dot done"></span><span class="ch-line"></span><span class="ch-dot done"></span><span class="ch-line"></span><span class="ch-dot"></span><span class="ch-line"></span><span class="ch-dot"></span><span class="ch-line"></span><span class="ch-dot"></span><span class="ch-line"></span><span class="ch-dot"></span><span class="ch-line"></span><span class="ch-dot"></span></div>
+<section class="chapter alt">
+  <div class="ch-photo"><div class="bg bg-b"></div><div class="ch-cap">写真: 企画書を前に議論する鈴木（02 企画する）</div></div>
+  <div class="ch-content">
+    <div class="ch-badge"><span class="num">第2章</span><span class="phase">02 企画する</span><span class="who">鈴木 ○○ / 商品企画・開発</span></div>
+    <h2 class="ch-catch">「減塩」と「おいしい」を、<br>どう両立させるか。</h2>
+    <div class="ch-body">
+      <p>鈴木は田中のレポートを受け取り、商品の設計図を描く。決めたのは「塩をただ減らさない」こと。塩を落とせば味はぼやける。だから出汁とうまみで満足感を作り直す——手間もコストもかかる方針を、あえて選んだ。</p>
+      <div class="voice"><p>「『売れるから』では、この企画は通せません。説明するのは『なぜ組合員に必要か』。そこを言葉にできれば、利益が一番じゃない組織だから、ちゃんと前に進む。」</p><span class="vn">— 鈴木（企画する）</span></div>
+      <p>鈴木はこの企画書を、メーカーを探すバイヤーの髙橋に託した。</p>
+    </div>
+    <div class="pull-quote"><p>「売れるからじゃない。<br>必要だから、作る。」</p></div>
+  </div>
+</section>
+
+<!-- 第3章 発注 -->
+<div class="ch-divider"><span class="ch-dot done"></span><span class="ch-line"></span><span class="ch-dot done"></span><span class="ch-line"></span><span class="ch-dot done"></span><span class="ch-line"></span><span class="ch-dot"></span><span class="ch-line"></span><span class="ch-dot"></span><span class="ch-line"></span><span class="ch-dot"></span><span class="ch-line"></span><span class="ch-dot"></span></div>
+<section class="chapter">
+  <div class="ch-photo"><div class="bg bg-c"></div><div class="ch-cap">写真: メーカー担当者と仕様を詰める髙橋（03 発注する）</div></div>
+  <div class="ch-content">
+    <div class="ch-badge"><span class="num">第3章</span><span class="phase">03 発注する</span><span class="who">髙橋 ○○ / バイヤー・調達</span></div>
+    <h2 class="ch-catch">どのメーカーと、<br>どんな約束で作るか。</h2>
+    <div class="ch-body">
+      <p>生協連に工場はない。実際に作るのはメーカーだ。髙橋は20〜30社の候補から「減塩でおいしさを出す、という難しい注文に本気で付き合える相手」を選ぶ。安さだけでは決めない。鈴木の企画の意図を、自分の言葉でメーカーに伝え直すのも仕事だ。</p>
+      <div class="voice"><p>「相手は自分よりずっと大きな会社のこともある。それでも、3,000万人を背負って“発注する側”として座る。理系の知識より、条件を整理して筋を通す力。文系の自分でも、ここは戦えます。」</p><span class="vn">— 髙橋（発注する）</span></div>
+    </div>
+    <div class="fact-chip"><span class="fn">20<span style="font-size:13px;font-weight:400">〜30社</span></span><span class="fl">候補に挙がったメーカー数</span></div>
+  </div>
+</section>
+
+<!-- 第4章 試作と失敗（強調） -->
+<div class="ch-divider"><span class="ch-dot done"></span><span class="ch-line"></span><span class="ch-dot done"></span><span class="ch-line"></span><span class="ch-dot done"></span><span class="ch-line"></span><span class="ch-dot done"></span><span class="ch-line"></span><span class="ch-dot"></span><span class="ch-line"></span><span class="ch-dot"></span><span class="ch-line"></span><span class="ch-dot"></span></div>
+<section class="chapter fail alt">
+  <div class="ch-photo"><div class="bg bg-d"></div><div class="ch-cap">写真: 何度も並ぶ試作品。手前のメモには「NG」の文字</div></div>
+  <div class="ch-content">
+    <div class="ch-badge"><span class="num">第4章</span><span class="phase">02–04 試作と失敗</span><span class="who">開発チーム</span></div>
+    <h2 class="ch-catch">7回作って、<br>3回、ダメ出しをした。</h2>
+    <div class="ch-body">
+      <p>試作品が届くたび、企画の鈴木・メーカー・品質の山田が同じテーブルで食べて評価した。塩を減らすと味がぼやける。コクを足すと後味がくどい。「これでは出せない」と3回突き返した。転機は5回目、塩ではなく出汁の取り方と玉ねぎの甘みを変えたら、味が立った。</p>
+      <div class="voice"><p>「コストは想定を超えました。でも『ここで妥協したら作る意味がない』で全員一致した。何度も突き返すのは気が重い。けど、それが一番おいしくする近道だったんです。」</p><span class="vn">— 開発チーム</span></div>
+    </div>
+    <div class="pull-quote"><p>「妥協した瞬間に、<br>この商品の意味がなくなる。」</p></div>
+    <div class="fact-chip"><span class="fn">7<span style="font-size:13px;font-weight:400">回</span></span><span class="fl">試作 ／ うち3回はNGで差し戻し</span></div>
+  </div>
+</section>
+
+<!-- 第5章 磨く -->
+<div class="ch-divider"><span class="ch-dot done"></span><span class="ch-line"></span><span class="ch-dot done"></span><span class="ch-line"></span><span class="ch-dot done"></span><span class="ch-line"></span><span class="ch-dot done"></span><span class="ch-line"></span><span class="ch-dot done"></span><span class="ch-line"></span><span class="ch-dot"></span><span class="ch-line"></span><span class="ch-dot"></span></div>
+<section class="chapter">
+  <div class="ch-photo"><div class="bg bg-e"></div><div class="ch-cap">写真: 官能評価で最終チェックする山田（04 磨く / 品質保証）</div></div>
+  <div class="ch-content">
+    <div class="ch-badge"><span class="num">第5章</span><span class="phase">04 磨く</span><span class="who">山田 ○○ / 品質保証</span></div>
+    <h2 class="ch-catch">「これでいい」と言えるのは、<br>自分だけだ。</h2>
+    <div class="ch-body">
+      <p>味が決まっても終わりじゃない。山田は規格・表示・安全性を最終チェックし、「この基準でOK」を自分の名前で出す。入社1年目。試作の頃から同じテーブルにいたが、最後の判を押す重さは別物だった。</p>
+      <div class="voice"><p>「最初は怖かった。でも『3,000万人が口にする』と思うと、生半可なOKは出せない。コストが上がっても品質のためなら変えない——その判断が通るのを見て、ここは利益より先に安心がある会社だと実感しました。」</p><span class="vn">— 山田（磨く）</span></div>
+    </div>
+    <a href="wireframe_interview_detail.html" style="font-size:12px;font-weight:700;color:#1a1a1a;text-decoration:none;margin-top:18px;display:inline-block;">山田さんのインタビューを読む →</a>
+  </div>
+</section>
+
+<!-- 第6章 届ける -->
+<div class="ch-divider"><span class="ch-dot done"></span><span class="ch-line"></span><span class="ch-dot done"></span><span class="ch-line"></span><span class="ch-dot done"></span><span class="ch-line"></span><span class="ch-dot done"></span><span class="ch-line"></span><span class="ch-dot done"></span><span class="ch-line"></span><span class="ch-dot done"></span><span class="ch-line"></span><span class="ch-dot"></span></div>
+<section class="chapter alt">
+  <div class="ch-photo"><div class="bg bg-f"></div><div class="ch-cap">写真: 物流センターで出荷を見守る佐藤（06 届ける / 物流・SCM）</div></div>
+  <div class="ch-content">
+    <div class="ch-badge"><span class="num">第6章</span><span class="phase">06 届ける</span><span class="who">佐藤 ○○ / 物流・SCM</span></div>
+    <h2 class="ch-catch">設計したルートで、<br>全国の食卓へ。</h2>
+    <div class="ch-body">
+      <p>完成した商品も、ひとりでに棚へは並ばない。佐藤は全国303生協へ同時に届ける物流を設計する。どの倉庫に、どれだけ、どの順で。山田が通した商品を、地図とデータの上で食卓まで運ぶ段取りを組む。</p>
+      <div class="voice"><p>「自分が引いたルートで、会ったこともない家族の食卓に届く。地味に見えるけど、ここが詰まると全部止まる。物流って“縁の下のインフラ”なんだと、最初の現場で思い知りました。」</p><span class="vn">— 佐藤（届ける）</span></div>
+    </div>
+    <div class="fact-chip"><span class="fn">303<span style="font-size:13px;font-weight:400">生協</span></span><span class="fl">同時に届ける先</span></div>
+  </div>
+</section>
+
+<!-- 第7章 反響（円環） -->
+<div class="ch-divider"><span class="ch-dot done"></span><span class="ch-line"></span><span class="ch-dot done"></span><span class="ch-line"></span><span class="ch-dot done"></span><span class="ch-line"></span><span class="ch-dot done"></span><span class="ch-line"></span><span class="ch-dot done"></span><span class="ch-line"></span><span class="ch-dot done"></span><span class="ch-line"></span><span class="ch-dot done"></span></div>
+<section class="chapter">
+  <div class="ch-photo"><div class="bg bg-g"></div><div class="ch-cap">写真: 食卓でその商品を囲む家族／届いた新しい声のカード</div></div>
+  <div class="ch-content">
+    <div class="ch-badge"><span class="num">第7章</span><span class="phase">↺ そして、また声へ</span><span class="who">円環</span></div>
+    <h2 class="ch-catch">届いた先から、<br>次の声が返ってきた。</h2>
+    <div class="ch-body">
+      <p>発売後、また声が届きはじめた。「これなら親に安心して出せる」「子どもがよく食べる」。最初の一通に応えた商品が、今度は新しい声を呼ぶ。その声を最初に読むのは、また田中たちだ。</p>
+      <div class="voice"><p>「自分が拾った声から始まった商品に、また声が返ってくる。この一周を体験すると、次の声を読む目が変わるんです。」</p><span class="vn">— 田中（声を集める）</span></div>
+      <p>その声が、次の改良や別の商品の出発点になる。</p>
+    </div>
+    <div class="fact-chip"><span class="fn">○○<span style="font-size:13px;font-weight:400">万食</span></span><span class="fl">発売後◯ヶ月の供給数［仮］</span></div>
+  </div>
+</section>
+
+<!-- 締め（理念×仕事） -->
+<section class="closing">
+  <div class="cl-label">この物語が示すこと</div>
+  <h2>利益のためではなく、<br>暮らしのために作れた。</h2>
+  <p>声から始まり、試作の失敗を越え、誰かの食卓に届き、また次の声に還る。社会の正しさ（理念）が、商品開発という仕事の手応えになる。それが、生協連にしかない仕事の作り方だ。</p>
+</section>
+
+<!-- CTA -->
+<div class="cta-row">
+  <div class="cta-text"><strong>この物語に登場した、10の仕事を見る。</strong>声を集める人から支える人まで。あなたが関われる仕事を、一覧で。</div>
+  <div class="cta-buttons">
+    <a class="cta-btn secondary" href="wireframe_interview_list.html">人を知る</a>
+    <a class="cta-btn secondary" href="wireframe_shokushu.html">仕事を知る</a>
+    <a class="cta-btn primary" href="#">説明会に申し込む</a>
+  </div>
+</div>
+
+<footer>
+  <span>© 日本生活協同組合連合会</span>
+  <span style="color:#444;font-size:10px">【ワイヤーフレーム】制作: DAYONE</span>
+</footer>
+
+</body>
+</html>
